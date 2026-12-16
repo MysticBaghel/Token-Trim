@@ -4,6 +4,13 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.schemas.workload import Line
 from app.engine.optimizer import optimize_line
+from app.engine.eligibility import QUALITY
+
+
+@pytest.fixture(autouse=True)
+def isolate_pricing_tests(monkeypatch):
+    monkeypatch.setitem(QUALITY, "models", {})
+
 
 client=TestClient(app)
 BASE=dict(model_id='deepseek/deepseek-flash',monthly_requests=1000000,input_tokens=1000,output_tokens=100,task='chat')

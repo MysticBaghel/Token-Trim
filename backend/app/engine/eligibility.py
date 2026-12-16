@@ -1,66 +1,46 @@
-
 import json
 from pathlib import Path
 
-QUALITY_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "registry"
-    / "quality.json"
-)
+QUALITY_PATH = Path(__file__).resolve().parents[1] / 'registry' / 'quality.json'
 
-with QUALITY_PATH.open(encoding="utf-8") as file:
+with QUALITY_PATH.open(encoding='utf-8') as file:
     QUALITY = json.load(file)
+
+# Short names used by the API schema.
+REQUIREMENT_ALIASES = {
+    'frontier': 'must_stay_frontier',
+    'adequate': 'good_enough',
+    'basic': 'cheapest_that_works',
+}
 
 
 def get_quality(model_id: str, task: str) -> dict | None:
-    model = QUALITY["models"].get(model_id, {})
-    return model.get(task)
+    return QUALITY['models'].get(model_id, {}).get(task)
 
 
-def check_eligibility(
-    model: dict,
-    line,
-    requirement: str = "good_enough",
-) -> tuple[bool, str]:
+def check_eligibility(model: dict, line, requirement: str = 'good_enough') -> tuple[bool, str]:
+    requirement = REQUIREMENT_ALIASES.get(requirement, requirement)
+    if requirement not in QUALITY['requirements']:
+        return False, 'Unknown quality requirement'
+    if model['context'] is None:
+        return False, 'Context limit not verified'
+    if model['max_output'] is None:
+        return False, 'Output limit not verified'
+    if line.input_tokens + line.output_tokens > model['context']:
+        return False, 'Context window exceeded'
+    if line.output_tokens > model['max_output']:
+        return False, 'Output token limit exceeded'
+    cap = model.get('pricing_input_cap')
+    if cap is not None and line.input_tokens > cap:
+        return False, 'Pricing range exceeded'
 
-    if requirement not in QUALITY["requirements"]:
-        return False, "Unknown quality requirement"
-
-    if model["context"] is None:
-        return False, "Context limit not verified"
-
-    if model["max_output"] is None:
-        return False, "Output limit not verified"
-
-    total_tokens = line.input_tokens + line.output_tokens
-
-    if total_tokens > model["context"]:
-        return False, "Context window exceeded"
-
-    if line.output_tokens > model["max_output"]:
-        return False, "Output token limit exceeded"
-
-    pricing_cap = model.get("pricing_input_cap")
-
-    if pricing_cap is not None:
-        if line.input_tokens > pricing_cap:
-            return False, "Pricing range exceeded"
-
-    evidence = get_quality(model["id"], line.task)
-
+    evidence = get_quality(model['id'], line.task)
     if not evidence:
-        return False, "Task quality not verified"
+        return False, 'Task quality not verified'
+    if not evidence.get('sources'):
+        return False, 'Missing benchmark evidence'
 
-    if not evidence.get("sources"):
-        return False, "Missing benchmark evidence"
-
-    actual_tier = evidence.get("tier")
-    required_tier = QUALITY["requirements"][requirement]
-
-    actual_score = QUALITY["tiers"].get(actual_tier, 0)
-    required_score = QUALITY["tiers"][required_tier]
-
-    if actual_score < required_score:
-        return False, "Quality requirement not satisfied"
-
-    return True, f"Meets {required_tier} quality requirement"
+    required = QUALITY['requirements'][requirement]
+    if QUALITY['tiers'].get(evidence.get('tier'), 0) < QUALITY['tiers'][required]:
+        return False, 'Quality requirement not satisfied'
+    return True, f'Meets {required} quality requirement'

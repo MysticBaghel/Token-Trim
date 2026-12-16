@@ -1,0 +1,114 @@
+{
+  "request": {
+    "lines": [
+      {
+        "model_id": "anthropic/claude-opus-5-5",
+        "task": "code generation",
+        "quality": "must_stay_frontier",
+        "monthly_requests": 100000,
+        "input_tokens": 4000,
+        "output_tokens": 800,
+        "repeated_prefix_share": 0.5,
+        "cache_hit_share": 0.8,
+        "batch_eligible_share": 0.2
+      }
+    ]
+  },
+  "response": {
+    "registry_version": "2026-12-16",
+    "quality_registry_version": "2026-12-16",
+    "currency": "USD",
+    "lines": [
+      {
+        "model_id": "anthropic/claude-opus-5-5",
+        "task": "code generation",
+        "quality_requirement": "must_stay_frontier",
+        "current_model": {
+          "quality_tier": "frontier",
+          "benchmark_score": 65.15,
+          "quality_reason": "Terminal-Bench 4.0 65.15% (Vals AI, mini-SWE-agent, updated 2026-12-09).",
+          "benchmark_sources": [
+            "https://www.vals.ai/benchmarks/terminal-bench-4"
+          ]
+        },
+        "recommended_models": [
+          "anthropic/claude-sonnet-5-5"
+        ],
+        "recommendation": "Switch to anthropic/claude-sonnet-5-5, use prompt caching and send eligible requests through the batch API to save about $2,015.60 per month.",
+        "baseline": 3200,
+        "optimized": 1184.4,
+        "monthly_savings": 2015.6,
+        "annual_savings": 24187.2,
+        "savings_percentage": 62.99,
+        "scenario": {
+          "kind": "replacement",
+          "models": [
+            {
+              "id": "anthropic/claude-sonnet-5-5",
+              "share": 1
+            }
+          ],
+          "cost": 1184.4,
+          "cache": true,
+          "batch": true,
+          "waterfall": {
+            "replacement": 1600,
+            "routing": 0,
+            "caching": 284.0,
+            "batch": 131.6
+          },
+          "changes": 3
+        },
+        "alternatives": [
+          {
+            "model_id": "anthropic/claude-sonnet-5-5",
+            "standard_cost": 1600,
+            "optimized_cost": 1184.4,
+            "quality_basis": "benchmark evidence",
+            "quality_tier": "frontier",
+            "benchmark_score": 64.14,
+            "quality_reason": "Terminal-Bench 4.0 64.14% (Vals AI, mini-SWE-agent, updated 2026-12-09).",
+            "benchmark_sources": [
+              "https://www.vals.ai/benchmarks/terminal-bench-4"
+            ],
+            "trade_off": "-1.01 benchmark points versus the current model. Test before migrating.",
+            "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "cheaper_than_current": true
+          }
+        ],
+        "rejected_models": {
+          "openai/gpt-6.3-astra": "Context limit not verified",
+          "openai/gpt-6.2-sol": "Context limit not verified"
+        },
+        "hypothetical_commitment_cost": 947.52,
+        "hypothetical_commitment_savings": 236.88,
+        "pricing_sources": [
+          "https://platform.claude.com/docs/en/about-claude/pricing"
+        ]
+      }
+    ],
+    "baseline": 3200,
+    "optimized": 1184.4,
+    "monthly_savings": 2015.6,
+    "annual_savings": 24187.2,
+    "hypothetical_commitment_cost": 947.52,
+    "hypothetical_commitment_savings": 236.88,
+    "savings_percentage": 62.99,
+    "savings_by_lever": {
+      "replacement": 1600,
+      "routing": 0,
+      "caching": 284.0,
+      "batch": 131.6
+    },
+    "assumptions": [
+      "Baseline is standard pricing unless you say you already cache or batch.",
+      "Replacement models are assumed to use the same token counts.",
+      "Cache hit share is your estimate; storage fees are not modeled.",
+      "Cache and batch combine only where batch cache prices are published.",
+      "DeepSeek defaults to peak pricing.",
+      "Routing uses your easy_share; quality on easy requests is not guaranteed.",
+      "The 20% commitment discount is hypothetical and not part of optimized cost.",
+      "Token costs only: no tools, taxes or regional uplifts."
+    ]
+  }
+}
