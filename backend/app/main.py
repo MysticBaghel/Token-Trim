@@ -3,11 +3,17 @@ import os
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.engine.optimizer import optimize
+from app.intake import router as intake_router
+from app.logic import ACTIVE_ENGINE, available_engines, get_engine
+from app.logic.eligibility import QUALITY
+from app.logic.ranking import all_rankings, rankings_for_task
 from app.registry.loader import REGISTRY
 from app.schemas.workload import Workload
 
+REGISTRY_TASKS = tuple(QUALITY['tasks'])
+
 app = FastAPI(title='Token-Trim', version='0.1.0')
+app.include_router(intake_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000').split(','),
@@ -23,9 +29,24 @@ def health():
 def models():
     return REGISTRY
 
+
+@app.get('/api/v1/logic')
+def logic():
+    return {'active': ACTIVE_ENGINE, 'available': available_engines()}
+
+
+@app.get('/api/v1/rankings')
+def rankings(task: str | None = None):
+    if task is not None:
+        if task not in REGISTRY_TASKS:
+            raise HTTPException(400, detail='Unknown task: ' + task)
+        return {'task': task, 'models': rankings_for_task(task)}
+    return all_rankings()
+
+
 @app.post('/api/v1/calculate')
 def calculate(workload: Workload):
     try:
-        return optimize(workload)
+        return get_engine().optimize(workload)
     except ValueError as exc:
         raise HTTPException(422, detail=str(exc)) from exc

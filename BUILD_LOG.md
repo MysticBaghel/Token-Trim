@@ -13,3 +13,11 @@
 **Learned:** Model recommendations require task-specific quality validation rather than price comparison alone. Also learned how caching, batch pricing, and model replacement interact without double-counting savings.  
 **Stuck on:** Incomplete benchmark coverage for certain models and awaiting responses from potential interview participants.  
 **Tomorrow:** Begin Phase 02 — frontend development and plain-English AI intake. Conduct customer interviews if participants respond.
+
+## Day 3 — 2026-12-17
+**Hours worked:** 6 hours
+**Shipped today:** Completed Phase 02 frontend integration, redesigned the UI using Stitch, improved AI-assisted workload extraction, and fixed misleading zero-savings recommendations.
+**Learned:** Limitations of cost-first optimization, task-specific quality evaluation, and the importance of balancing model capabilities with pricing.
+**Customer outreach:** Sent cold DMs to 20+ LinkedIn professionals for customer discovery interviews.
+**Stuck on:** Cost-first ranking repeatedly recommends the cheapest eligible model instead of balancing cost and quality.
+**Tomorrow:** Improve recommendation logic, verify end-to-end functionality, follow up on customer outreach, and begin Phase 03.

@@ -1,4 +1,5 @@
-# Token-Trim Phase 01 backend
+# Token-Trim backend
+
 Python 3.11+; no keys or database required.
 
 ```sh
@@ -14,7 +15,18 @@ POST /api/v1/calculate example:
 ```json
 {"lines":[{"model_id":"deepseek/deepseek-flash","monthly_requests":1000000,"input_tokens":1000,"output_tokens":100,"task":"chat","repeated_prefix_share":0.5,"cache_hit_share":0.8,"peak_share":0.25}]}
 ```
-GET /api/v1/models lists registry keys (some are display labels, not inference API IDs). Monetary values are decimal strings. The calculation endpoint is stateless; persistent reports come later.
+GET /api/v1/models lists registry keys (some are display labels, not inference API IDs). GET /api/v1/rankings ranks models per task by benchmark points per blended dollar. GET /api/v1/logic reports the active calculation strategy. Monetary values are decimal strings inside the engine and JSON numbers at the API. The calculation endpoint is stateless; persistent reports come later.
 
-## Limitations before submission
-18 pricing entries across six providers, researched 2026-12-16. See registry source URLs. Prices are snapshots, not live billing. Unknown context limits and task quality tiers need further research. Cross-model recommendations require explicit user-validated alternatives and known context limits; the quality enum is recorded but does not independently establish model eligibility. Cache estimates assume eligible hits without additional writes/storage; only use with suitable traffic. Batch rates are enabled only where explicitly recorded; combined discounts use disjoint traffic. OpenAI/Anthropic/Mistral short-context pricing is conservatively capped at 128k input as an implementation policy, not a verified provider threshold. Missing model limits must be verified before production. No actual provider calls, report persistence, abuse controls or frontend yet. Commitment discount is hypothetical and separate. No fabricated benchmark evidence.
+Calculation logic is pluggable: see `app/logic/README.md`. Money formulas live in `app/logic/pricing.py`; the recommendation algorithm lives in `app/logic/strategies/cost_first.py`. Switch with `LOGIC_ENGINE` or `app/logic/config.py`.
+
+## Registry notes
+20 models across six providers, researched 2026-12-17. See registry source URLs and `PRICING_SOURCES.md`.
+
+- Prices are snapshots, not live billing.
+- Context and output limits are filled from official model pages where published. Mistral output limits use published API metadata and are flagged in the registry notes.
+- Quality tiers come from public BenchLM BenchAlign scores mapped per task. They are proxies, not workload guarantees.
+- Mistral Small 4 and the three Ministral 3 models have no public BenchLM task rows, so they remain unverified and are never auto-recommended.
+- Cache estimates assume eligible hits without extra storage fees; only use with suitable traffic.
+- Batch rates are enabled only where explicitly recorded; combined discounts use disjoint traffic.
+- On-demand provider calls, report persistence, abuse controls and the Phase 03 email/OG work remain unimplemented.
+- The 20% commitment discount is hypothetical and shown separately.
