@@ -16,7 +16,7 @@ TASK = 'code generation'
 def model(model_id, price_in, price_out, **extra):
     base = {'id': model_id, 'input': price_in, 'output': price_out, 'cache': None,
             'batch': None, 'peak': None, 'context': 1_000_000, 'max_output': 100_000,
-            'source': 'synthetic'}
+            'verified_on': '2026-12-18','source': 'synthetic'}
     return base | extra
 
 

@@ -1,0 +1,309 @@
+.sharing,
+.receipt,
+.snapshot article {
+  background: white;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  padding: 22px 26px;
+  margin: 16px 0;
+}
+.sharehead,
+.actions,
+.sharing button,
+.urlrow,
+.receiptmain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sharehead,
+.receiptmain {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sharing h3,
+.snapshot h3 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  font-weight: 630;
+}
+.sharing p,
+.snapshot p,
+.snapshot small {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.sharing button,
+.snapshot button {
+  border: 1px solid #ccd9d6;
+  color: #145140;
+  border-radius: 8px;
+  background: white;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  gap: 8px;
+  justify-content: center;
+}
+.sharing button.primary,
+.sharing button:hover,
+.snapshot button:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.sharing button.primary:hover {
+  background: #064a3e;
+}
+.sharing svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sharing [role="status"]:not(:empty) {
+  margin-top: 15px;
+  color: #195443;
+  font-weight: 560;
+}
+.mailform {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+.mailform input:not([type="checkbox"]),
+.mailform select,
+.urlrow input {
+  width: 100%;
+  background: white;
+  border: 1px solid #cdd7d6;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  min-width: 0;
+}
+.mailform label {
+  font-weight: 550;
+  display: grid;
+  gap: 5px;
+}
+.mailform label:first-child {
+  max-width: 430px;
+}
+.mailfields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+.mailform summary,
+.urlrow a,
+.snapshot a {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mailform button {
+  justify-self: start;
+}
+.mailform label.optin {
+  display: flex;
+  align-items: center;
+}
+.urlrow {
+  margin-top: 12px;
+}
+.urlrow input {
+  flex: 1;
+  background: #f6faf9;
+  color: #143b35;
+}
+.sharing .localnote {
+  color: #825017;
+}
+.savebox {
+  padding: 0;
+  border: none;
+}
+.savebox > p {
+  margin-top: 14px;
+  font-weight: 550;
+  color: var(--primary);
+}
+.deskfoot {
+  padding-top: 8px;
+}
+.desk .figures {
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+.desk .figures > div:nth-child(2) strong {
+  color: var(--ink);
+}
+.desk .figures strong {
+  font-size: clamp(17px, 1.65vw, 24px);
+}
+.figures > div {
+  min-width: 0;
+}
+.snapshot {
+  width: min(92%, 770px);
+  padding: 0;
+  margin: 45px auto 65px;
+}
+.snapshot h1 {
+  font-size: 34px;
+  margin: 8px 0 0;
+  letter-spacing: -1.4px;
+}
+.snapshot h2 {
+  font-size: 21px;
+  margin: 28px 0 14px;
+}
+.snapshot article {
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.snapshot h3:first-letter {
+  text-transform: uppercase;
+}
+.snapshot small {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  font-weight: 650;
+  color: var(--primary);
+}
+.snapshot a {
+  display: inline-block;
+  margin-top: 18px;
+}
+.receiptmain {
+  background: #e9f7f0;
+  color: #085440;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+.receiptmain strong {
+  font-size: 32px;
+  letter-spacing: -1px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.receiptbar {
+  display: grid;
+  grid-template-columns: 145px 1fr 115px;
+  align-items: center;
+  padding: 6px 0;
+  gap: 12px;
+}
+.receiptbar strong {
+  text-align: right;
+}
+.receiptbar i,
+.receiptbar b {
+  height: 11px;
+  background: #eff2f2;
+  display: block;
+  border-radius: 4px;
+}
+.receiptbar b {
+  background: #61747d;
+}
+.receiptbar:last-child b {
+  background: #008461;
+}
+.verdict {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .sharing,
+  .receipt,
+  .snapshot article {
+    padding: 16px;
+  }
+  .actions,
+  .actions button {
+    flex: 1 1 auto;
+  }
+  .actions button {
+    font-size: 13px;
+    padding: 10px 9px;
+  }
+  .actions {
+    width: 100%;
+  }
+  .mailfields {
+    grid-template-columns: 100%;
+  }
+  .mailform input,
+  .mailform select {
+    font-size: 16px !important;
+  }
+  .snapshot h1 {
+    font-size: 27px;
+  }
+  .receiptbar {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .receiptbar i {
+    grid-area: 2/1/3/3;
+  }
+  .receiptmain strong {
+    font-size: 25px;
+  }
+  .snapshot {
+    margin-top: 22px;
+  }
+  .desk .figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .desk .figures > div:last-child {
+    grid-column: 1/-1;
+  }
+  .desk .figures > div:last-child strong {
+    font-size: 22px;
+  }
+  .desk .figures small {
+    display: inline-block;
+  }
+  .urlrow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+@media print {
+  .mast,
+  .snapshot a,
+  .snapshot button {
+    display: none;
+  }
+  body {
+    background: white;
+    print-color-adjust: exact;
+  }
+  .snapshot {
+    width: 100%;
+    margin: 0;
+  }
+  .receipt {
+    break-inside: avoid;
+  }
+}
+.snapshot h1{max-width:none}
+.snapshot .receiptbar:last-child strong{color:var(--primary)}

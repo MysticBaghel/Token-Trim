@@ -8,6 +8,7 @@ Quick map:
 - which strategy is active                -> app/logic/config.py or LOGIC_ENGINE env
 - add a new strategy                      -> drop a file in app/logic/strategies/
 """
+
 from app.logic.config import ACTIVE_ENGINE, DEFAULT_ENGINE
 from app.logic.registry import available_engines, register
 
@@ -19,4 +20,4 @@ def get_engine(name: str | None = None):
     return engine_class(name or ACTIVE_ENGINE)()
 
 
-__all__ = ['ACTIVE_ENGINE', 'DEFAULT_ENGINE', 'available_engines', 'get_engine', 'register']
+__all__ = ["ACTIVE_ENGINE", "DEFAULT_ENGINE", "available_engines", "get_engine", "register"]

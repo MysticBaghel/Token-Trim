@@ -1,36 +1,35 @@
 # Architecture
 
-Built: the FastAPI backend, Next.js frontend and validated text intake. Dashed parts are planned.
-
 ```mermaid
-flowchart LR
-  U[User] -.-> W[Next.js] -.-> A[FastAPI]
-  A -.-> I[Intake and budget guard] -.-> L[Groq]
-  A --> G[app.logic.get_engine]
-  G --> S[Active strategy file]
-  G --> E[Pricing math]
-  G --> R[Ranking]
-  P[models.json] --> E
-  Q[quality.json] --> EL[Eligibility] --> S
-  A -.-> D[(Postgres)]
-  A -.-> M[Resend]
+flowchart TD
+  A[Next.js workload form] --> B[Manual entry]
+  A --> C[Optional Groq intake]
+  C --> D[Schema validation and user review]
+  B --> E[FastAPI calculate]
+  D --> E
+  F[Versioned prices and evidence] --> E
+  E --> G[Eligibility and cost scenarios]
+  G --> H[Top three estimates and savings by lever]
+  H --> I[Explicit publish action]
+  I --> J[Postgres public summary]
+  I --> K[Private lead and Resend]
+  J --> L[Report and social image]
 ```
 
-## Data flow
-1. `POST /api/v1/calculate` validates the workload with Pydantic and asks `app.logic.get_engine()` for the active strategy.
-2. The strategy prices the current model as the baseline through `app.logic.pricing`.
-3. Eligibility filters other models by token limits and task quality tier.
-4. The strategy prices every allowed scenario (unchanged, replacement or routing, each with cache and batch on or off). A separate ranking pass attaches cost-performance ranks to alternatives.
-5. The cheapest eligible change wins. Ties go to the fewest changes.
-6. `GET /api/v1/rankings` separately ranks models for each task by benchmark points per blended dollar; the response explains the choice, savings per lever, alternatives, value ranks and sources.
+## Data flow and trade-offs
 
-Planned in later phases: saved report snapshot, public share URL, lead capture and email.
+Next.js and TypeScript retain the existing editable multi-line form, support server-rendered report metadata and generate a social image on demand. Browser storage keeps drafts local. Only optional intake sends the description to Groq. FastAPI and Pydantic validate the draft and expose an OpenAPI contract. The form requires confirmation before calculating inferred values. The server never accepts model validation from the LLM. Invalid, incomplete and timed-out intake leaves manual editing available.
 
-## Stack rationale
-FastAPI and Pydantic give validation and API docs with little code. Prices and quality are JSON files so a change is a reviewable diff. Money is `Decimal` inside the engine and serialised as JSON numbers. The calculation strategy is a registry-backed plugin: a new file in `app/logic/strategies/` becomes selectable via `LOGIC_ENGINE` without touching the API or frontend.
+The v2 API reads a single placement catalog for the calculator and rankings. It checks model revisions, technical limits and source dates. Decimal pricing runs locally. The quick calculator compares the selected tier to the supplied bill or current list cost. The advanced audit enumerates full plans at the requested tier or above. Each candidate is compared with keeping the current setup. The v1 benchmark strategy remains available for older clients. The report endpoint re-runs calculations from structured inputs, emits an opaque 144-bit link and stores only aggregate figures and selected per-line fields in the public table. Anyone with the URL can read those figures. Contact details live in a separate table. Resend acceptance is distinct from inbox delivery. Email is optional.
 
-## LLM cost and latency bounds
-The engine makes no LLM calls. Intake has an 8,000-character input cap, a 45-second client timeout and a bounded completion-token budget; a hard daily spend cap and IP rate limiting remain Phase 03 work.
+## Cost and latency limits
 
-## At 10,000 reports/day
-That averages about 0.12 per second. The calculation is stateless and at most 20 lines, so a few API instances are enough. The likely limits are the intake LLM, the database and email: add rate limiting, connection pooling and a queue for email.
+The API accepts at most 8,000 intake characters, 20 lines and 8,192 completion tokens. Calls use a 45 second HTTP timeout with no application retry. Configure an upstream total request timeout and body size cap. The two allowed Groq models are priced in PRICING_SOURCES.md. Even charging the entire 131,072 token context as input plus 8,192 additional output tokens at the higher listed rates costs at most (131072 × 0.33 + 8192 × 0.71) / 1000000 = $0.04907008 per accepted attempt. One hundred reservations per UTC day cost at most $4.907008 at those prices. A shared SQL transaction reserves before dispatch, including failed attempts. There are ten intake attempts and five saves per IP per UTC hour, plus 500 saves per UTC day. At the limit the API returns 429. Manual calculation remains available. Use a dedicated provider key and a $5 provider ceiling where available. Recheck prices before enabling intake. Separate databases or other clients using the key break the shared budget assumption.
+
+## At 10,000 reports per day
+
+Pool PostgreSQL connections, move mail delivery to an idempotent outbox worker and cache immutable report previews at the CDN. Index private leads by creation time, expire quota rows and define a deletion process. Monitor p95 calculation latency, quota failures, email acceptance and anonymous report reads. Raise the save quota after testing abuse controls. Keep the AI budget independent and offer the manual path when exhausted.
+
+## Sharing and delivery
+
+Saving a report returns a random private token to the creator. Its truncated SHA-256 digest identifies the public snapshot. The public reader only receives explicitly selected fields. Contact submission requires the original token, and the first recipient is bound to that report. The email endpoint uses its own quota, the same limits as saving, and a stable provider idempotency key. Timeout or rejection keeps the persisted report available. The email contains the same link as the calculator. Public previews depend on the deployed frontend origin. See [delivery configuration](EMAIL_SETUP.md).

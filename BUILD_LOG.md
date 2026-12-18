@@ -21,3 +21,11 @@
 **Customer outreach:** Sent cold DMs to 20+ LinkedIn professionals for customer discovery interviews.
 **Stuck on:** Cost-first ranking repeatedly recommends the cheapest eligible model instead of balancing cost and quality.
 **Tomorrow:** Improve recommendation logic, verify end-to-end functionality, follow up on customer outreach, and begin Phase 03.
+
+## Day 4 — 2026-12-18
+**Hours worked:** 6 hours
+**Shipped today:** Refactored the recommendation engine with task-specific model rankings, redesigned the calculator UI/UX, implemented shareable report links, dynamic social previews, and integrated Resend for transactional emails. Expanded automated test coverage and updated project documentation.
+**Learned:** The importance of avoiding overengineering, balancing product requirements with technical complexity, and prioritising user experience over unnecessary features.
+**Customer outreach:** Received a response from one LinkedIn professional contacted during yesterday's outreach.
+**Stuck on:** Live email delivery verification, production deployment, and completing the remaining customer discovery interviews.
+**Tomorrow:** Deploy the application, configure production email delivery, run Lighthouse audits, verify end-to-end functionality, and follow up on customer outreach.

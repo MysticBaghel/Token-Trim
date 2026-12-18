@@ -1,32 +1,26 @@
-# Token-Trim backend
+# FastAPI service
 
-Python 3.11+; no keys or database required.
+Use the [root quick start](../README.md). Open /docs for request schemas. No model call is needed for cost comparisons.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /api/v1/models | Provider rates, IDs, context and output limits |
+| GET | /api/v2/rankings | Three placements per task and tier, ordered using the example token mix |
+| POST | /api/v2/alternatives | Compare one tier using a monthly bill or a current model |
+| POST | /api/v2/calculate | Audit up to 20 lines using current models and a minimum quality tier |
+| POST | /api/v1/intake | Optional Groq draft for user review |
+| POST | /api/v2/reports | Save a recalculated estimate. Send selected for a single comparison, omit for advanced |
+| GET | /api/v1/reports/{id} | Public fields only |
+| GET | /health | Process health |
+
+The previous v1 alternatives, rankings, calculate, reports and logic endpoints remain available for older clients. Their evidence rules differ. Use v2 for the new site.
 
 ```sh
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
-python -m pytest -q
+curl http://localhost:8000/api/v2/alternatives -H 'Content-Type: application/json' -d '{"task":"code generation","quality":"basic","monthly_requests":100000,"input_tokens":1000,"output_tokens":300,"monthly_spend":700}'
 ```
-Swagger: http://127.0.0.1:8000/docs
-POST /api/v1/calculate example:
-```json
-{"lines":[{"model_id":"deepseek/deepseek-flash","monthly_requests":1000000,"input_tokens":1000,"output_tokens":100,"task":"chat","repeated_prefix_share":0.5,"cache_hit_share":0.8,"peak_share":0.25}]}
-```
-GET /api/v1/models lists registry keys (some are display labels, not inference API IDs). GET /api/v1/rankings ranks models per task by benchmark points per blended dollar. GET /api/v1/logic reports the active calculation strategy. Monetary values are decimal strings inside the engine and JSON numbers at the API. The calculation endpoint is stateless; persistent reports come later.
 
-Calculation logic is pluggable: see `app/logic/README.md`. Money formulas live in `app/logic/pricing.py`; the recommendation algorithm lives in `app/logic/strategies/cost_first.py`. Switch with `LOGIC_ENGINE` or `app/logic/config.py`.
+The simple response contains alternatives for cost comparisons and a shortlist with only positive savings. Monthly spend takes precedence over list price. The audit computes both sides at list rates and returns a separate comparison against any supplied actual bill. Use a dedicated Groq key, shared PostgreSQL and verified Resend sender for production.
 
-## Registry notes
-20 models across six providers, researched 2026-12-17. See registry source URLs and `PRICING_SOURCES.md`.
+## Sharing
 
-- Prices are snapshots, not live billing.
-- Context and output limits are filled from official model pages where published. Mistral output limits use published API metadata and are flagged in the registry notes.
-- Quality tiers come from public BenchLM BenchAlign scores mapped per task. They are proxies, not workload guarantees.
-- Mistral Small 4 and the three Ministral 3 models have no public BenchLM task rows, so they remain unverified and are never auto-recommended.
-- Cache estimates assume eligible hits without extra storage fees; only use with suitable traffic.
-- Batch rates are enabled only where explicitly recorded; combined discounts use disjoint traffic.
-- On-demand provider calls, report persistence, abuse controls and the Phase 03 email/OG work remain unimplemented.
-- The 20% commitment discount is hypothetical and shown separately.
+GET /api/v2/sharing returns mail availability. POST /api/v2/reports returns an ID, an optional absolute public URL and a private token. POST /api/v2/reports/{id}/email accepts that token, email and optional company, role, spend and alerts. Only distribute the public URL. See [setup and checks](../EMAIL_SETUP.md).

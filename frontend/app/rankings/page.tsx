@@ -1,0 +1,4 @@
+import Tools from "../tools";
+export default function Page() {
+  return <Tools index />;
+}

@@ -46,7 +46,7 @@ def test_new_registered_strategy_is_selectable_without_changing_existing_ones():
 def test_api_reports_active_and_available_strategies():
     response = TestClient(app).get('/api/v1/logic')
     assert response.status_code == 200
-    assert response.json()['active'] == 'cost_first'
+    assert response.json()['active'] == 'benchmark_aware'
     assert 'cost_first' in response.json()['available']
 
 
@@ -63,7 +63,7 @@ def test_calculation_response_names_the_strategy():
     }
     response = TestClient(app).post('/api/v1/calculate', json=body)
     assert response.status_code == 200
-    assert response.json()['logic_engine'] == 'cost_first'
+    assert response.json()['logic_engine'] == 'benchmark_aware'
 
 
 def test_environment_variable_selects_strategy():

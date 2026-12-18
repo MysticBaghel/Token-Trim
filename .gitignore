@@ -8,3 +8,7 @@ __pycache__/
 .pytest_cache
 *.zip
 *.pdf
+*.sqlite3*
+.ruff_cache/
+*.tsbuildinfo
+docs/

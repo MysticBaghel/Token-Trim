@@ -1,0 +1,4 @@
+{"id":"ticket-1","gold":"billing","current":"billing","candidate":"billing","critical_pass":true}
+{"id":"ticket-2","gold":"billing","current":"billing","candidate":"technical","critical_pass":false}
+{"id":"ticket-3","gold":"technical","current":"technical","candidate":"technical","critical_pass":true}
+{"id":"ticket-4","gold":"technical","current":"technical","candidate":"technical","critical_pass":true}

@@ -1,217 +1,167 @@
-# Model quality tiers
+# Task-specific model tiers
 
-Registry snapshot: 2026-12-17. This document mirrors `backend/app/registry/quality.json`.
+The simple calculator checks the selected tier. The advanced audit treats it as a minimum. Basic covers routine requests, Adequate covers everyday production tasks, and Frontier covers demanding cases. Each task has nine distinct candidates. The combined classification/extraction input uses extraction as a compatibility fallback.
 
-## Eligibility policy
+These are editorial placements from the project shortlist. Linked benchmarks describe specific test conditions. Provider documentation supports model availability and features only. It cannot establish accuracy on private data. In particular, extraction and classification need labelled examples, and summarisation needs factual checks. Agent benchmark results are specific to the harness. A public score never translates directly into a promised saving.
 
-| User requirement | Minimum tier |
-|---|---|
-| Must stay frontier | frontier |
-| Good enough is fine | adequate |
-| Cheapest that works | basic |
+Each group is ordered by price at the indicated example volume with peak rates and no discounts. Ties use registry ID. For actual comparisons input and output volumes determine the order. A missing reference, outdated observation or model revision change requires review. Edit backend/app/registry/tiers.json for placements and benchmarks.json for observations.
 
-F = frontier; A = adequate; B = basic; X = unsupported; U = unverified (not automatically eligible). Price does not determine quality. Technical limits are checked separately.
+## Chat and customer support
 
-## Source and thresholds
+10,000 requests per month with 900 input and 240 billed output tokens each. Arena measures human preference. Check policy accuracy and escalation decisions.
 
-Scores come from the public BenchLM BenchAlign v5 leaderboard (snapshot 2026-12-16, retrieved 2026-12-17). Each task is mapped to one BenchLM category:
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `anthropic/claude-haiku-5-5` | FAQ replies | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $2.10 |
+| Basic | `openai/gpt-6-luna` | FAQ replies | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6-luna) | $2.10 |
+| Basic | `google/gemini-3.1-flash-lite` | FAQ replies | [Provider docs](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | $5.85 |
+| Adequate | `openai/gpt-6.1-terra` | Multi-turn troubleshooting | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $21.00 |
+| Adequate | `anthropic/claude-sonnet-5-5` | Multi-turn troubleshooting | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $42.00 |
+| Adequate | `google/gemini-4-neon` | Multi-turn troubleshooting | [Arena Text · Arena · xhigh](https://arena.ai/leaderboard/chat/text) | $63.00 |
+| Frontier | `anthropic/claude-opus-5-5` | Policy exceptions and escalation | [Arena Text · Arena · high](https://arena.ai/leaderboard/chat/text) | $84.00 |
+| Frontier | `google/gemini-4-carbon` | Policy exceptions and escalation | [Arena Text · Arena · high](https://arena.ai/leaderboard/chat/text) | $84.00 |
+| Frontier | `openai/gpt-6.3-astra` | Policy exceptions and escalation | [Arena Text · Arena · max](https://arena.ai/leaderboard/chat/text) | $168.00 |
 
-| Task | BenchLM field | Why this proxy |
-|---|---|---|
-| chat | BenchAlign overall | Broad conversation quality is closest to the aggregate benchmark score. |
-| classification/extraction | Instruction Following | Structured extraction is primarily an instruction-adherence task. |
-| summarisation | Knowledge | Comprehension and factual retention are the main failure modes in summaries. |
-| code generation | Coding | Public coding benchmark category. |
-| RAG/Q&A | Knowledge | Knowledge and factuality are the closest aggregate proxy for grounded answers. |
-| agentic/multi-step | Agentic | Public agent/tool-use benchmark category. |
+## Coding and debugging
 
-Local tier bands: frontier >= 85, adequate >= 70, basic >= 50, unsupported < 50. These are project judgments, not benchmark certifications. Scores from different tasks are not directly comparable. BenchLM aggregates third-party benchmarks and is a proxy, not a guarantee for a specific workload.
+10,000 requests per month with 2,400 input and 900 billed output tokens each. Terminal-Bench uses different agents. Compare fixes with the same repository tests.
 
-## Model-by-task matrix
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `anthropic/claude-haiku-5-5` | Short functions and tests | [Terminal-Bench 4.1 · Claude Code · max](https://www.tbench.ai/?efforts=all&version=4.1) | $6.90 |
+| Basic | `deepseek/deepseek-flash` | Short functions and tests | [Terminal-Bench 4.1 · Claude Code · max](https://www.tbench.ai/?efforts=all&version=4.1) | $18.00 |
+| Basic | `google/gemini-3.1-flash-lite` | Short functions and tests | [LiveCodeBench Jan-May 2025 · high](https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/) | $19.50 |
+| Adequate | `openai/gpt-6.1-terra` | Repository fixes | [Terminal-Bench 4.1 · Codex · max](https://www.tbench.ai/?efforts=all&version=4.1) | $69.00 |
+| Adequate | `anthropic/claude-sonnet-5-5` | Repository fixes | [Terminal-Bench 4.1 · Claude Code · max](https://www.tbench.ai/?efforts=all&version=4.1) | $138.00 |
+| Adequate | `openai/gpt-6.2-sol` | Repository fixes | [Terminal-Bench 4.1 · Codex · max](https://www.tbench.ai/?efforts=all&version=4.1) | $138.00 |
+| Frontier | `anthropic/claude-opus-5-5` | Multi-file changes and debugging | [Terminal-Bench 4.1 · Claude Code · max](https://www.tbench.ai/?efforts=all&version=4.1) | $276.00 |
+| Frontier | `google/gemini-4-carbon` | Multi-file changes and debugging | [Terminal-Bench 4.1 · Antigravity CLI · high](https://www.tbench.ai/?efforts=all&version=4.1) | $276.00 |
+| Frontier | `openai/gpt-6.3-astra` | Multi-file changes and debugging | [Terminal-Bench 4.1 · Codex · max](https://www.tbench.ai/?efforts=all&version=4.1) | $552.00 |
 
-| Model | Chat | Extraction | Summarisation | Code | RAG | Agentic |
-|---|---|---|---|---|---|---|
-| `openai/gpt-6.3-astra` | F | F | F | F | F | F |
-| `openai/gpt-6.2-sol` | F | A | A | A | A | F |
-| `openai/gpt-6.1-terra` | A | A | A | A | A | A |
-| `openai/gpt-6-luna` | B | B | B | B | B | B |
-| `anthropic/claude-fable-5-2` | F | F | F | F | F | F |
-| `anthropic/claude-opus-5-5` | A | A | A | F | A | F |
-| `anthropic/claude-sonnet-5-5` | A | B | B | F | B | A |
-| `anthropic/claude-haiku-5-5` | B | B | B | B | B | B |
-| `google/gemini-4-carbon` | F | A | A | F | A | F |
-| `google/gemini-4-neon` | F | F | F | F | F | F |
-| `google/gemini-3.1-flash-lite` | X | X | X | X | X | X |
-| `deepseek/deepseek-flash` | A | U | U | F | U | A |
-| `deepseek/deepseek-v4-pro` | B | B | B | B | B | B |
-| `mistral/mistral-large-4` | B | B | X | B | X | B |
-| `mistral/mistral-small-2603` | U | U | U | U | U | U |
-| `mistral/ministral-14b-2512` | U | U | U | U | U | U |
-| `mistral/ministral-8b-2512` | U | U | U | U | U | U |
-| `mistral/ministral-3b-2512` | U | U | U | U | U | U |
-| `groq/openai/gpt-oss-120b` | X | X | X | X | X | X |
-| `groq/openai/gpt-oss-20b` | X | U | X | X | X | X |
+## Complex reasoning
 
-## Evidence for each placement
+10,000 requests per month with 1,500 input and 1,250 billed output tokens each. Science and expert questions cover only part of reasoning. Check each required conclusion.
 
-Every row below points to the BenchLM model page that supplied the score. The reason string mirrors the registry and carries the same bands.
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `groq/openai/gpt-oss-20b` | Short logic problems | [GPQA Diamond · high](https://deploymentsafety.openai.com/gpt-oss/a2) | $7.05 |
+| Basic | `groq/openai/gpt-oss-120b` | Short logic problems | [GPQA Diamond · high](https://deploymentsafety.openai.com/gpt-oss/a2) | $13.82 |
+| Basic | `google/gemini-3.1-flash-lite` | Short logic problems | [GPQA Diamond · high](https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/) | $22.50 |
+| Adequate | `deepseek/deepseek-v4-pro` | Planning with constraints | [Provider docs](https://api-docs.deepseek.com/quick_start/pricing) | $69.30 |
+| Adequate | `openai/gpt-6.1-terra` | Planning with constraints | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $77.50 |
+| Adequate | `openai/gpt-6.2-sol` | Planning with constraints | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | $155.00 |
+| Frontier | `google/gemini-4-carbon` | Multi-step scientific analysis | [Provider docs](https://aistudio.google.com/docs/models/gemini-4-carbon) | $310.00 |
+| Frontier | `anthropic/claude-fable-5-2` | Multi-step scientific analysis | [HLE-Diamond Reasoning · max](https://artificialanalysis.ai/evaluations/hle-diamond) | $620.00 |
+| Frontier | `openai/gpt-6.3-astra` | Multi-step scientific analysis | [HLE-Diamond Reasoning · max](https://artificialanalysis.ai/evaluations/hle-diamond) | $620.00 |
 
-### openai/gpt-6.3-astra
+## Mathematics
 
-- **chat — frontier**: BenchLM BenchAlign overall score 94.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-3-astra>
-- **classification/extraction — frontier**: BenchLM Instruction Following score 88.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-3-astra>
-- **summarisation — frontier**: BenchLM Knowledge score 87.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-3-astra>
-- **code generation — frontier**: BenchLM Coding score 96.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-3-astra>
-- **RAG/Q&A — frontier**: BenchLM Knowledge score 87.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-3-astra>
-- **agentic/multi-step — frontier**: BenchLM Agentic score 93.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-3-astra>
+10,000 requests per month with 600 input and 1,400 billed output tokens each. For exact answers, check numerical accuracy. Have a reviewer verify proofs separately.
 
-### openai/gpt-6.2-sol
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `mistral/ministral-3b-2512` | Arithmetic and algebra | [MATH Maj@1](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) | $2.00 |
+| Basic | `mistral/ministral-8b-2512` | Arithmetic and algebra | [MATH Maj@1](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) | $3.00 |
+| Basic | `mistral/ministral-14b-2512` | Arithmetic and algebra | [MATH Maj@1](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) | $4.00 |
+| Adequate | `groq/openai/gpt-oss-20b` | Contest problems | [AIME 2025 · high](https://deploymentsafety.openai.com/gpt-oss/a2) | $6.06 |
+| Adequate | `groq/openai/gpt-oss-120b` | Contest problems | [AIME 2025 · high](https://deploymentsafety.openai.com/gpt-oss/a2) | $11.92 |
+| Adequate | `google/gemini-3.1-flash-lite` | Contest problems | [Provider docs](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | $22.50 |
+| Frontier | `google/gemini-4-neon` | Proofs and research problems | [RiemannBench](https://deepmind.google/models/model-cards/gemini-4-neon/) | $228.00 |
+| Frontier | `google/gemini-4-carbon` | Proofs and research problems | [RiemannBench](https://deepmind.google/models/model-cards/gemini-4-carbon/) | $304.00 |
+| Frontier | `openai/gpt-6.3-astra` | Proofs and research problems | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.3-astra) | $608.00 |
 
-- **chat — frontier**: BenchLM BenchAlign overall score 85.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-2-sol>
-- **classification/extraction — adequate**: BenchLM Instruction Following score 76.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-2-sol>
-- **summarisation — adequate**: BenchLM Knowledge score 83/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-2-sol>
-- **code generation — adequate**: BenchLM Coding score 82.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-2-sol>
-- **RAG/Q&A — adequate**: BenchLM Knowledge score 83/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-2-sol>
-- **agentic/multi-step — frontier**: BenchLM Agentic score 87.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-2-sol>
+## Summarisation
 
-### openai/gpt-6.1-terra
+10,000 requests per month with 5,200 input and 380 billed output tokens each. Long-context tests are indirect. Count omissions and claims unsupported by the source.
 
-- **chat — adequate**: BenchLM BenchAlign overall score 80.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-1-terra>
-- **classification/extraction — adequate**: BenchLM Instruction Following score 73.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-1-terra>
-- **summarisation — adequate**: BenchLM Knowledge score 75.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-1-terra>
-- **code generation — adequate**: BenchLM Coding score 80.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-1-terra>
-- **RAG/Q&A — adequate**: BenchLM Knowledge score 75.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-1-terra>
-- **agentic/multi-step — adequate**: BenchLM Agentic score 83.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-1-terra>
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `anthropic/claude-haiku-5-5` | Short recaps | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $7.10 |
+| Basic | `openai/gpt-6-luna` | Short recaps | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6-luna) | $7.10 |
+| Basic | `google/gemini-3.1-flash-lite` | Short recaps | [Provider docs](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | $18.70 |
+| Adequate | `mistral/mistral-small-2603` | Meeting notes and action items | [AA-LCR · high](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) | $10.08 |
+| Adequate | `openai/gpt-6.1-terra` | Meeting notes and action items | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $71.00 |
+| Adequate | `anthropic/claude-sonnet-5-5` | Meeting notes and action items | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $142.00 |
+| Frontier | `google/gemini-4-neon` | Multi-document synthesis | [Provider docs](https://aistudio.google.com/docs/models/gemini-4-neon) | $213.00 |
+| Frontier | `anthropic/claude-opus-5-5` | Multi-document synthesis | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $284.00 |
+| Frontier | `google/gemini-4-carbon` | Multi-document synthesis | [GraphWalks BFS 256k-1M F1](https://deepmind.google/models/model-cards/gemini-4-carbon/) | $284.00 |
 
-### openai/gpt-6-luna
+## Information extraction
 
-- **chat — basic**: BenchLM BenchAlign overall score 61.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-luna>
-- **classification/extraction — basic**: BenchLM Instruction Following score 57.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-luna>
-- **summarisation — basic**: BenchLM Knowledge score 63/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-luna>
-- **code generation — basic**: BenchLM Coding score 62.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-luna>
-- **RAG/Q&A — basic**: BenchLM Knowledge score 63/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-luna>
-- **agentic/multi-step — basic**: BenchLM Agentic score 63.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-6-luna>
+10,000 requests per month with 3,200 input and 170 billed output tokens each. Check exact field matches and missing values. Valid JSON can still contain incorrect facts.
 
-### anthropic/claude-fable-5-2
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `openai/gpt-6-luna` | Simple fields | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6-luna) | $4.05 |
+| Basic | `google/gemini-3.1-flash-lite` | Simple fields | [Provider docs](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | $10.55 |
+| Basic | `deepseek/deepseek-flash` | Simple fields | [Provider docs](https://api-docs.deepseek.com/quick_start/pricing) | $11.64 |
+| Adequate | `openai/gpt-6.1-terra` | Nested records | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $40.50 |
+| Adequate | `deepseek/deepseek-v4-pro` | Nested records | [Provider docs](https://api-docs.deepseek.com/quick_start/pricing) | $48.97 |
+| Adequate | `openai/gpt-6.2-sol` | Nested records | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | $81.00 |
+| Frontier | `google/gemini-4-neon` | Conflicting fields across documents | [Provider docs](https://aistudio.google.com/docs/models/gemini-4-neon) | $121.50 |
+| Frontier | `google/gemini-4-carbon` | Conflicting fields across documents | [Provider docs](https://aistudio.google.com/docs/models/gemini-4-carbon) | $162.00 |
+| Frontier | `openai/gpt-6.3-astra` | Conflicting fields across documents | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.3-astra) | $324.00 |
 
-- **chat — frontier**: BenchLM BenchAlign overall score 93.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-fable-5-2>
-- **classification/extraction — frontier**: BenchLM Instruction Following score 87.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-fable-5-2>
-- **summarisation — frontier**: BenchLM Knowledge score 92.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-fable-5-2>
-- **code generation — frontier**: BenchLM Coding score 92.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-fable-5-2>
-- **RAG/Q&A — frontier**: BenchLM Knowledge score 92.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-fable-5-2>
-- **agentic/multi-step — frontier**: BenchLM Agentic score 92.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-fable-5-2>
+## Classification
 
-### anthropic/claude-opus-5-5
+10,000 requests per month with 480 input and 20 billed output tokens each. Compare macro-F1 and recall on rare labels. Check costly misclassifications separately.
 
-- **chat — adequate**: BenchLM BenchAlign overall score 82.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-opus-5-5>
-- **classification/extraction — adequate**: BenchLM Instruction Following score 76/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-opus-5-5>
-- **summarisation — adequate**: BenchLM Knowledge score 71.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-opus-5-5>
-- **code generation — frontier**: BenchLM Coding score 87.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-opus-5-5>
-- **RAG/Q&A — adequate**: BenchLM Knowledge score 71.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-opus-5-5>
-- **agentic/multi-step — frontier**: BenchLM Agentic score 87/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-opus-5-5>
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `anthropic/claude-haiku-5-5` | Intent and sentiment | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $0.58 |
+| Basic | `openai/gpt-6-luna` | Intent and sentiment | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6-luna) | $0.58 |
+| Basic | `groq/openai/gpt-oss-20b` | Intent and sentiment | [Provider docs](https://console.groq.com/docs/reasoning) | $0.89 |
+| Adequate | `google/gemini-3.1-flash-lite` | Multi-label routing | [Provider docs](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | $1.50 |
+| Adequate | `deepseek/deepseek-flash` | Multi-label routing | [Provider docs](https://api-docs.deepseek.com/quick_start/pricing) | $1.68 |
+| Adequate | `openai/gpt-6.1-terra` | Multi-label routing | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $5.80 |
+| Frontier | `openai/gpt-6.2-sol` | Ambiguous or rare categories | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | $11.60 |
+| Frontier | `google/gemini-4-neon` | Ambiguous or rare categories | [Provider docs](https://aistudio.google.com/docs/models/gemini-4-neon) | $17.40 |
+| Frontier | `google/gemini-4-carbon` | Ambiguous or rare categories | [Provider docs](https://aistudio.google.com/docs/models/gemini-4-carbon) | $23.20 |
 
-### anthropic/claude-sonnet-5-5
+## Creative writing
 
-- **chat — adequate**: BenchLM BenchAlign overall score 77.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-sonnet-5-5>
-- **classification/extraction — basic**: BenchLM Instruction Following score 69.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-sonnet-5-5>
-- **summarisation — basic**: BenchLM Knowledge score 63.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-sonnet-5-5>
-- **code generation — frontier**: BenchLM Coding score 86/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-sonnet-5-5>
-- **RAG/Q&A — basic**: BenchLM Knowledge score 63.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-sonnet-5-5>
-- **agentic/multi-step — adequate**: BenchLM Agentic score 81.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-sonnet-5-5>
+10,000 requests per month with 700 input and 1,100 billed output tokens each. Arena reflects reader preference. Blind-test the drafts against your own style brief.
 
-### anthropic/claude-haiku-5-5
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `anthropic/claude-haiku-5-5` | Headlines and captions | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $6.20 |
+| Basic | `openai/gpt-6-luna` | Headlines and captions | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6-luna) | $6.20 |
+| Basic | `google/gemini-3.1-flash-lite` | Headlines and captions | [Provider docs](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | $18.25 |
+| Adequate | `openai/gpt-6.1-terra` | Campaign drafts | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $62.00 |
+| Adequate | `anthropic/claude-sonnet-5-5` | Campaign drafts | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $124.00 |
+| Adequate | `google/gemini-4-neon` | Campaign drafts | [Arena Text/creative-writing · Arena · xhigh](https://arena.ai/leaderboard/chat/text/creative-writing) | $186.00 |
+| Frontier | `google/gemini-4-carbon` | Long-form narrative and voice | [Arena Text/creative-writing · Arena · high](https://arena.ai/leaderboard/chat/text/creative-writing) | $248.00 |
+| Frontier | `anthropic/claude-fable-5-2` | Long-form narrative and voice | [Arena Text/creative-writing · Arena · max](https://arena.ai/leaderboard/chat/text/creative-writing) | $496.00 |
+| Frontier | `openai/gpt-6.3-astra` | Long-form narrative and voice | [Arena Text/creative-writing · Arena · max](https://arena.ai/leaderboard/chat/text/creative-writing) | $496.00 |
 
-- **chat — basic**: BenchLM BenchAlign overall score 63.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-haiku-5-5>
-- **classification/extraction — basic**: BenchLM Instruction Following score 58.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-haiku-5-5>
-- **summarisation — basic**: BenchLM Knowledge score 50.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-haiku-5-5>
-- **code generation — basic**: BenchLM Coding score 66.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-haiku-5-5>
-- **RAG/Q&A — basic**: BenchLM Knowledge score 50.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-haiku-5-5>
-- **agentic/multi-step — basic**: BenchLM Agentic score 68.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/claude-haiku-5-5>
+## RAG and long-context Q&A
 
-### google/gemini-4-carbon
+10,000 requests per month with 6,200 input and 350 billed output tokens each. Keep retrieval fixed. Check whether each citation actually supports the answer.
 
-- **chat — frontier**: BenchLM BenchAlign overall score 88.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-carbon>
-- **classification/extraction — adequate**: BenchLM Instruction Following score 82.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-carbon>
-- **summarisation — adequate**: BenchLM Knowledge score 83.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-carbon>
-- **code generation — frontier**: BenchLM Coding score 91.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-carbon>
-- **RAG/Q&A — adequate**: BenchLM Knowledge score 83.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-carbon>
-- **agentic/multi-step — frontier**: BenchLM Agentic score 88.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-carbon>
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `anthropic/claude-haiku-5-5` | Single-source lookup | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $7.95 |
+| Basic | `mistral/mistral-small-2603` | Single-source lookup | [AA-LCR · high](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) | $11.40 |
+| Basic | `google/gemini-3.1-flash-lite` | Single-source lookup | [MRCR v2 8-needle 128k average · high](https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/) | $20.75 |
+| Adequate | `openai/gpt-6.1-terra` | Answers across passages | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $79.50 |
+| Adequate | `anthropic/claude-sonnet-5-5` | Answers across passages | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $159.00 |
+| Adequate | `google/gemini-4-neon` | Answers across passages | [Provider docs](https://aistudio.google.com/docs/models/gemini-4-neon) | $238.50 |
+| Frontier | `anthropic/claude-opus-5-5` | Conflicting sources and citations | [Provider docs](https://platform.claude.com/docs/en/models/overview) | $318.00 |
+| Frontier | `google/gemini-4-carbon` | Conflicting sources and citations | [GraphWalks BFS 256k-1M F1](https://deepmind.google/models/model-cards/gemini-4-carbon/) | $318.00 |
+| Frontier | `openai/gpt-6.3-astra` | Conflicting sources and citations | [Provider docs](https://developers.openai.com/api/docs/models/gpt-6.3-astra) | $636.00 |
 
-### google/gemini-4-neon
+## Tool calling and agents
 
-- **chat — frontier**: BenchLM BenchAlign overall score 92.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-neon>
-- **classification/extraction — frontier**: BenchLM Instruction Following score 87.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-neon>
-- **summarisation — frontier**: BenchLM Knowledge score 88.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-neon>
-- **code generation — frontier**: BenchLM Coding score 92.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-neon>
-- **RAG/Q&A — frontier**: BenchLM Knowledge score 88.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-neon>
-- **agentic/multi-step — frontier**: BenchLM Agentic score 92.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-4-neon>
+10,000 requests per month with 2,800 input and 750 billed output tokens each. Terminal tasks are a proxy. Measure end-to-end completion and invalid tool calls.
 
-### google/gemini-3.1-flash-lite
-
-- **chat — unsupported**: BenchLM BenchAlign overall score 42.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-3-1-flash-lite>
-- **classification/extraction — unsupported**: BenchLM Instruction Following score 39.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-3-1-flash-lite>
-- **summarisation — unsupported**: BenchLM Knowledge score 48.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-3-1-flash-lite>
-- **code generation — unsupported**: BenchLM Coding score 40.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-3-1-flash-lite>
-- **RAG/Q&A — unsupported**: BenchLM Knowledge score 48.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-3-1-flash-lite>
-- **agentic/multi-step — unsupported**: BenchLM Agentic score 40.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gemini-3-1-flash-lite>
-
-### deepseek/deepseek-flash
-
-- **chat — adequate**: BenchLM BenchAlign overall score 78.0/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-1-flash-1214>
-- **code generation — frontier**: BenchLM Coding score 85.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-1-flash-1214>
-- **agentic/multi-step — adequate**: BenchLM Agentic score 74.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-1-flash-1214>
-
-### deepseek/deepseek-v4-pro
-
-- **chat — basic**: BenchLM BenchAlign overall score 61.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-pro>
-- **classification/extraction — basic**: BenchLM Instruction Following score 56.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-pro>
-- **summarisation — basic**: BenchLM Knowledge score 59.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-pro>
-- **code generation — basic**: BenchLM Coding score 57.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-pro>
-- **RAG/Q&A — basic**: BenchLM Knowledge score 59.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-pro>
-- **agentic/multi-step — basic**: BenchLM Agentic score 61.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/deepseek-v4-pro>
-
-### mistral/mistral-large-4
-
-- **chat — basic**: BenchLM BenchAlign overall score 55.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/mistral-large-4>
-- **classification/extraction — basic**: BenchLM Instruction Following score 52.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/mistral-large-4>
-- **summarisation — unsupported**: BenchLM Knowledge score 47.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/mistral-large-4>
-- **code generation — basic**: BenchLM Coding score 61.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/mistral-large-4>
-- **RAG/Q&A — unsupported**: BenchLM Knowledge score 47.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/mistral-large-4>
-- **agentic/multi-step — basic**: BenchLM Agentic score 54.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/mistral-large-4>
-
-### mistral/mistral-small-2603
-
-No task-specific benchmark evidence recorded. All tasks remain unverified and this model is never auto-recommended.
-
-### mistral/ministral-14b-2512
-
-No task-specific benchmark evidence recorded. All tasks remain unverified and this model is never auto-recommended.
-
-### mistral/ministral-8b-2512
-
-No task-specific benchmark evidence recorded. All tasks remain unverified and this model is never auto-recommended.
-
-### mistral/ministral-3b-2512
-
-No task-specific benchmark evidence recorded. All tasks remain unverified and this model is never auto-recommended.
-
-### groq/openai/gpt-oss-120b
-
-- **chat — unsupported**: BenchLM BenchAlign overall score 36.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-120b>
-- **classification/extraction — unsupported**: BenchLM Instruction Following score 32.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-120b>
-- **summarisation — unsupported**: BenchLM Knowledge score 36.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-120b>
-- **code generation — unsupported**: BenchLM Coding score 40.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-120b>
-- **RAG/Q&A — unsupported**: BenchLM Knowledge score 36.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-120b>
-- **agentic/multi-step — unsupported**: BenchLM Agentic score 30.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-120b>
-
-### groq/openai/gpt-oss-20b
-
-- **chat — unsupported**: BenchLM BenchAlign overall score 29.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-20b>
-- **summarisation — unsupported**: BenchLM Knowledge score 29.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-20b>
-- **code generation — unsupported**: BenchLM Coding score 32.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-20b>
-- **RAG/Q&A — unsupported**: BenchLM Knowledge score 29.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-20b>
-- **agentic/multi-step — unsupported**: BenchLM Agentic score 20.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50. Source: <https://benchlm.ai/models/gpt-oss-20b>
-
-## Models left unverified
-
-Mistral Small 4 and the three Ministral 3 models have no public Benchmark rows on BenchLM at this snapshot. They remain selectable and are priced in the registry, but the engine will not auto-recommend them. They can still be added as user-validated alternatives after the user tests them.
+| Tier | Candidate | Intended use | Source | Example / month |
+|---|---|---|---|---:|
+| Basic | `anthropic/claude-haiku-5-5` | Single tool calls | [Terminal-Bench 4.1 · Claude Code · max](https://www.tbench.ai/?efforts=all&version=4.1) | $6.55 |
+| Basic | `deepseek/deepseek-flash` | Single tool calls | [Terminal-Bench 4.1 · Claude Code · max](https://www.tbench.ai/?efforts=all&version=4.1) | $17.40 |
+| Basic | `google/gemini-3.1-flash-lite` | Single tool calls | [Provider docs](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | $18.25 |
+| Adequate | `deepseek/deepseek-v4-pro` | Multi-step workflows | [Toolathlon-Verified](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) | $66.66 |
+| Adequate | `anthropic/claude-sonnet-5-5` | Multi-step workflows | [Terminal-Bench 4.1 · Claude Code · max](https://www.tbench.ai/?efforts=all&version=4.1) | $131.00 |
+| Adequate | `openai/gpt-6.2-sol` | Multi-step workflows | [Terminal-Bench 4.1 · Codex · max](https://www.tbench.ai/?efforts=all&version=4.1) | $131.00 |
+| Frontier | `google/gemini-4-neon` | Recovery from failed actions | [AutomationBench](https://deepmind.google/models/model-cards/gemini-4-neon/) | $196.50 |
+| Frontier | `google/gemini-4-carbon` | Recovery from failed actions | [Terminal-Bench 4.1 · Antigravity CLI · high](https://www.tbench.ai/?efforts=all&version=4.1) | $262.00 |
+| Frontier | `openai/gpt-6.3-astra` | Recovery from failed actions | [Terminal-Bench 4.1 · Codex · max](https://www.tbench.ai/?efforts=all&version=4.1) | $524.00 |

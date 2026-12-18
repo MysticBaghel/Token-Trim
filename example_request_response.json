@@ -2,199 +2,244 @@
   "request": {
     "lines": [
       {
-        "model_id": "anthropic/claude-opus-5-5",
-        "task": "code generation",
-        "quality": "must_stay_frontier",
+        "model_id": "openai/gpt-6.3-astra",
+        "task": "chat",
+        "quality": "adequate",
         "monthly_requests": 100000,
-        "input_tokens": 4000,
-        "output_tokens": 800,
-        "repeated_prefix_share": 0.5,
-        "cache_hit_share": 0.8,
-        "batch_eligible_share": 0.2
+        "input_tokens": 1000,
+        "output_tokens": 300
       }
     ]
   },
   "response": {
-    "registry_version": "2026-12-17",
-    "quality_registry_version": "2026-12-17",
+    "registry_version": "2026-12-18",
+    "quality_registry_version": "2026-12-18.1",
     "currency": "USD",
-    "logic_engine": "cost_first",
+    "logic_engine": "task_tiers",
     "lines": [
       {
-        "model_id": "anthropic/claude-opus-5-5",
-        "task": "code generation",
-        "quality_requirement": "must_stay_frontier",
-        "current_model": {
-          "quality_tier": "frontier",
-          "benchmark_score": 87.6,
-          "quality_reason": "BenchLM Coding score 87.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50.",
-          "benchmark_sources": [
-            "https://benchlm.ai/models/claude-opus-5-5"
-          ]
-        },
-        "recommended_models": [
-          "deepseek/deepseek-flash"
-        ],
-        "status": "savings_found",
-        "recommendation": "Switch to deepseek/deepseek-flash and use prompt caching to save about $3,031.04 per month.",
-        "baseline": 3200.0,
-        "optimized": 168.96,
-        "monthly_savings": 3031.04,
-        "annual_savings": 36372.48,
-        "savings_percentage": 94.72,
+        "model_id": "openai/gpt-6.3-astra",
+        "task": "chat",
+        "baseline": 2000.0,
+        "comparison_spend": 2000.0,
+        "optimized": 250.0,
+        "monthly_savings": 1750.0,
+        "annual_savings": 21000.0,
+        "savings_percentage": 87.5,
         "scenario": {
           "kind": "replacement",
           "models": [
             {
-              "id": "deepseek/deepseek-flash",
-              "share": 1.0
+              "id": "openai/gpt-6.1-terra",
+              "share": 1
             }
           ],
-          "cost": 168.96,
-          "cache": true,
+          "cost": 250.0,
+          "cache": false,
           "batch": false,
           "waterfall": {
-            "replacement": 2984.0,
-            "routing": 0.0,
-            "caching": 47.04,
+            "replacement": 1750.0,
+            "routing": 0,
+            "caching": 0.0,
             "batch": 0.0
           },
-          "changes": 2
+          "changes": 1
         },
+        "quality_requirement": "adequate",
+        "recommendation": "To save an estimated $1,750.00 per month, test openai/gpt-6.1-terra on representative prompts.",
         "alternatives": [
           {
-            "model_id": "deepseek/deepseek-flash",
-            "standard_cost": 216.0,
-            "optimized_cost": 168.96,
-            "quality_basis": "benchmark evidence",
-            "quality_tier": "frontier",
-            "benchmark_score": 85.9,
-            "quality_reason": "BenchLM Coding score 85.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50.",
+            "model_id": "openai/gpt-6.1-terra",
+            "provider": "openai",
+            "quality_tier": "adequate",
+            "use": "Multi-turn troubleshooting",
+            "trade_off": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "configuration": {},
+            "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+            "evidence": "Provider docs",
             "benchmark_sources": [
-              "https://benchlm.ai/models/deepseek-v4-1-flash-1214"
+              "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
             ],
-            "trade_off": "-1.7 benchmark points versus the current model. Test before migrating.",
-            "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
-            "cheaper_than_current": true,
-            "value_score": 81.81,
-            "value_rank": 2,
-            "performance_rank": 7,
-            "cost_rank": 7,
-            "eligible_value_rank": 1
+            "benchmark_reason": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "pricing_source": "https://developers.openai.com/api/docs/pricing",
+            "input_price": 1,
+            "output_price": 5,
+            "price_current": true,
+            "example_cost": 21,
+            "rank": 1,
+            "monthly_cost": 250.0,
+            "difference": 1750.0,
+            "qualified": false,
+            "cache": false,
+            "batch": false
           },
           {
             "model_id": "anthropic/claude-sonnet-5-5",
-            "standard_cost": 1600.0,
-            "optimized_cost": 1184.4,
-            "quality_basis": "benchmark evidence",
-            "quality_tier": "frontier",
-            "benchmark_score": 86,
-            "quality_reason": "BenchLM Coding score 86/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50.",
+            "provider": "anthropic",
+            "quality_tier": "adequate",
+            "use": "Multi-turn troubleshooting",
+            "trade_off": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "configuration": {},
+            "source": "https://platform.claude.com/docs/en/models/overview",
+            "evidence": "Provider docs",
             "benchmark_sources": [
-              "https://benchlm.ai/models/claude-sonnet-5-5"
+              "https://platform.claude.com/docs/en/models/overview"
             ],
-            "trade_off": "-1.6 benchmark points versus the current model. Test before migrating.",
+            "benchmark_reason": "Arena measures human preference. Check policy accuracy and escalation decisions.",
             "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-            "cheaper_than_current": true,
-            "value_score": 5.38,
-            "value_rank": 7,
-            "performance_rank": 6,
-            "cost_rank": 14,
-            "eligible_value_rank": 2
+            "input_price": 2,
+            "output_price": 10,
+            "price_current": true,
+            "example_cost": 42,
+            "rank": 2,
+            "monthly_cost": 500.0,
+            "difference": 1500.0,
+            "qualified": false,
+            "cache": false,
+            "batch": false
           },
           {
             "model_id": "google/gemini-4-neon",
-            "standard_cost": 2400.0,
-            "optimized_cost": 1749.6,
-            "quality_basis": "benchmark evidence",
-            "quality_tier": "frontier",
-            "benchmark_score": 92.4,
-            "quality_reason": "BenchLM Coding score 92.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50.",
+            "provider": "google",
+            "quality_tier": "adequate",
+            "use": "Multi-turn troubleshooting",
+            "trade_off": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "configuration": {
+              "effort": "xhigh",
+              "harness": "Arena"
+            },
+            "source": "https://arena.ai/leaderboard/chat/text",
+            "evidence": "Arena Text \u00b7 Arena \u00b7 xhigh",
             "benchmark_sources": [
-              "https://benchlm.ai/models/gemini-4-neon"
+              "https://arena.ai/leaderboard/chat/text"
             ],
-            "trade_off": "+4.8 benchmark points versus the current model. Test before migrating.",
+            "benchmark_reason": "Arena measures human preference. Check policy accuracy and escalation decisions.",
             "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
-            "cheaper_than_current": true,
-            "value_score": 3.85,
-            "value_rank": 9,
-            "performance_rank": 3,
-            "cost_rank": 16,
-            "eligible_value_rank": 3
+            "input_price": 3,
+            "output_price": 15,
+            "price_current": true,
+            "example_cost": 63,
+            "rank": 3,
+            "monthly_cost": 750.0,
+            "difference": 1250.0,
+            "qualified": false,
+            "cache": false,
+            "batch": false
           }
         ],
-        "best_value": {
-          "model_id": "deepseek/deepseek-flash",
-          "optimized_cost": 168.96,
-          "quality_tier": "frontier",
-          "benchmark_score": 85.9,
-          "value_score": 81.81,
-          "value_rank": 2,
-          "eligible_value_rank": 1,
-          "trade_off": "-1.7 benchmark points versus the current model. Test before migrating."
-        },
-        "unverified_options": [
+        "shortlist": [
           {
-            "model_id": "mistral/ministral-3b-2512",
-            "standard_cost": 48.0,
-            "pricing_source": "https://docs.mistral.ai/inference/pricing"
+            "model_id": "openai/gpt-6.1-terra",
+            "provider": "openai",
+            "quality_tier": "adequate",
+            "use": "Multi-turn troubleshooting",
+            "trade_off": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "configuration": {},
+            "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+            "evidence": "Provider docs",
+            "benchmark_sources": [
+              "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+            ],
+            "benchmark_reason": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "pricing_source": "https://developers.openai.com/api/docs/pricing",
+            "input_price": 1,
+            "output_price": 5,
+            "price_current": true,
+            "example_cost": 21,
+            "rank": 1,
+            "monthly_cost": 250.0,
+            "difference": 1750.0,
+            "qualified": false,
+            "cache": false,
+            "batch": false
           },
           {
-            "model_id": "mistral/ministral-8b-2512",
-            "standard_cost": 72.0,
-            "pricing_source": "https://docs.mistral.ai/inference/pricing"
+            "model_id": "anthropic/claude-sonnet-5-5",
+            "provider": "anthropic",
+            "quality_tier": "adequate",
+            "use": "Multi-turn troubleshooting",
+            "trade_off": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "configuration": {},
+            "source": "https://platform.claude.com/docs/en/models/overview",
+            "evidence": "Provider docs",
+            "benchmark_sources": [
+              "https://platform.claude.com/docs/en/models/overview"
+            ],
+            "benchmark_reason": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "input_price": 2,
+            "output_price": 10,
+            "price_current": true,
+            "example_cost": 42,
+            "rank": 2,
+            "monthly_cost": 500.0,
+            "difference": 1500.0,
+            "qualified": false,
+            "cache": false,
+            "batch": false
           },
           {
-            "model_id": "mistral/ministral-14b-2512",
-            "standard_cost": 96.0,
-            "pricing_source": "https://docs.mistral.ai/inference/pricing"
+            "model_id": "google/gemini-4-neon",
+            "provider": "google",
+            "quality_tier": "adequate",
+            "use": "Multi-turn troubleshooting",
+            "trade_off": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "configuration": {
+              "effort": "xhigh",
+              "harness": "Arena"
+            },
+            "source": "https://arena.ai/leaderboard/chat/text",
+            "evidence": "Arena Text \u00b7 Arena \u00b7 xhigh",
+            "benchmark_sources": [
+              "https://arena.ai/leaderboard/chat/text"
+            ],
+            "benchmark_reason": "Arena measures human preference. Check policy accuracy and escalation decisions.",
+            "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+            "input_price": 3,
+            "output_price": 15,
+            "price_current": true,
+            "example_cost": 63,
+            "rank": 3,
+            "monthly_cost": 750.0,
+            "difference": 1250.0,
+            "qualified": false,
+            "cache": false,
+            "batch": false
           }
         ],
-        "rejected_models": {
-          "openai/gpt-6.2-sol": "Quality requirement not satisfied",
-          "openai/gpt-6.1-terra": "Quality requirement not satisfied",
-          "openai/gpt-6-luna": "Quality requirement not satisfied",
-          "anthropic/claude-haiku-5-5": "Quality requirement not satisfied",
-          "google/gemini-3.1-flash-lite": "Quality requirement not satisfied",
-          "deepseek/deepseek-v4-pro": "Quality requirement not satisfied",
-          "mistral/mistral-large-4": "Quality requirement not satisfied",
-          "mistral/mistral-small-2603": "Task quality not verified",
-          "mistral/ministral-14b-2512": "Task quality not verified",
-          "mistral/ministral-8b-2512": "Task quality not verified",
-          "mistral/ministral-3b-2512": "Task quality not verified",
-          "groq/openai/gpt-oss-120b": "Quality requirement not satisfied",
-          "groq/openai/gpt-oss-20b": "Quality requirement not satisfied"
-        },
-        "hypothetical_commitment_cost": 135.168,
-        "hypothetical_commitment_savings": 33.792,
         "pricing_sources": [
-          "https://api-docs.deepseek.com/quick_start/pricing",
-          "https://platform.claude.com/docs/en/about-claude/pricing"
-        ]
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "warnings": [],
+        "rejected_models": {
+          "anthropic/claude-haiku-5-5": "Below requested tier",
+          "openai/gpt-6-luna": "Below requested tier",
+          "google/gemini-3.1-flash-lite": "Below requested tier"
+        },
+        "unverified_options": [],
+        "status": "savings_found",
+        "savings_basis": "estimated",
+        "hypothetical_commitment_cost": 200.0,
+        "hypothetical_commitment_savings": 50.0
       }
     ],
-    "baseline": 3200.0,
-    "optimized": 168.96,
-    "monthly_savings": 3031.04,
-    "annual_savings": 36372.48,
-    "hypothetical_commitment_cost": 135.168,
-    "hypothetical_commitment_savings": 33.792,
-    "savings_percentage": 94.72,
+    "baseline": 2000.0,
+    "optimized": 250.0,
+    "monthly_savings": 1750.0,
+    "annual_savings": 21000.0,
+    "hypothetical_commitment_cost": 200.0,
+    "hypothetical_commitment_savings": 50.0,
+    "savings_percentage": 87.5,
     "savings_by_lever": {
-      "replacement": 2984.0,
-      "routing": 0.0,
-      "caching": 47.04,
+      "replacement": 1750.0,
+      "routing": 0,
+      "caching": 0.0,
       "batch": 0.0
     },
     "assumptions": [
-      "Baseline is standard pricing unless you say you already cache or batch.",
-      "Replacement models are assumed to use the same token counts.",
-      "Cache hit share is your estimate; storage fees are not modeled.",
-      "Cache and batch combine only where batch cache prices are published.",
-      "DeepSeek defaults to peak pricing.",
-      "Routing uses your easy_share; quality on easy requests is not guaranteed.",
-      "The 20% commitment discount is hypothetical and not part of optimized cost.",
-      "Token costs only: no tools, taxes or regional uplifts."
+      "Test before migrating. Both sides use list rates.",
+      "One switch or tested easy route, then caching and batch.",
+      "Peak pricing. Equal tokens by default. The 20% commitment is separate."
     ]
   }
 }

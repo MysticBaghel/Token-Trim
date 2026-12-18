@@ -1,23 +1,25 @@
-import './style.css';
-import type { ReactNode } from 'react';
-
+import "./style.css";
+import "./desk.css";
+import "./share.css";
+import type { ReactNode } from "react";
+import localFont from "next/font/local";
+import Navigation from "./navigation";
+const geist = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
+  variable: "--geist",
+  weight: "100 900",
+});
 export const metadata = {
-  title: 'TokenTrim | LLM cost optimizer',
-  description: 'Understand and optimize your LLM API expenditure.',
+  title: "TokenTrim | Model cost calculator",
+  description: "Compare monthly API costs for your workload.",
 };
-
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>{children}</body>
+    <html lang="en" className={geist.variable}>
+      <body>
+        <Navigation />
+        {children}
+      </body>
     </html>
   );
 }

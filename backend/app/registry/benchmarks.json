@@ -1,0 +1,1187 @@
+[
+  {
+    "id": "obs-001",
+    "model_id": "openai/gpt-6.3-astra",
+    "revision": "gpt-6.3-astra",
+    "benchmark": "Arena Text",
+    "raw_score": 1,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "max",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 430,
+    "component": "preference",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-002",
+    "model_id": "google/gemini-4-carbon",
+    "revision": "gemini-4-carbon",
+    "benchmark": "Arena Text",
+    "raw_score": 2,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "high",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 430,
+    "component": "preference",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-003",
+    "model_id": "google/gemini-4-neon",
+    "revision": "gemini-4-neon",
+    "benchmark": "Arena Text",
+    "raw_score": 5,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "xhigh",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 430,
+    "component": "preference",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-004",
+    "model_id": "anthropic/claude-fable-5-2",
+    "revision": "claude-fable-5-2",
+    "benchmark": "Arena Text",
+    "raw_score": 6,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "max",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 430,
+    "component": "preference",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-005",
+    "model_id": "anthropic/claude-opus-5-5",
+    "revision": "claude-opus-5-5",
+    "benchmark": "Arena Text",
+    "raw_score": 7,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "high",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 430,
+    "component": "preference",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-006",
+    "model_id": "openai/gpt-6.3-astra",
+    "revision": "gpt-6.3-astra",
+    "benchmark": "Arena Text/instruction-following",
+    "raw_score": 3,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "max",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/instruction-following",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 429,
+    "component": "instructions",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-007",
+    "model_id": "google/gemini-4-carbon",
+    "revision": "gemini-4-carbon",
+    "benchmark": "Arena Text/instruction-following",
+    "raw_score": 1,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "high",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/instruction-following",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 429,
+    "component": "instructions",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-008",
+    "model_id": "google/gemini-4-neon",
+    "revision": "gemini-4-neon",
+    "benchmark": "Arena Text/instruction-following",
+    "raw_score": 4,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "xhigh",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/instruction-following",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 429,
+    "component": "instructions",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-009",
+    "model_id": "anthropic/claude-fable-5-2",
+    "revision": "claude-fable-5-2",
+    "benchmark": "Arena Text/instruction-following",
+    "raw_score": 9,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "max",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/instruction-following",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 429,
+    "component": "instructions",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-010",
+    "model_id": "anthropic/claude-opus-5-5",
+    "revision": "claude-opus-5-5",
+    "benchmark": "Arena Text/instruction-following",
+    "raw_score": 5,
+    "metric": "rank",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "effort": "high",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/instruction-following",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 429,
+    "component": "instructions",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-011",
+    "model_id": "openai/gpt-6.3-astra",
+    "revision": "gpt-6.3-astra",
+    "benchmark": "Arena Text/creative-writing",
+    "raw_score": 3,
+    "metric": "rank",
+    "workloads": [
+      "creative writing"
+    ],
+    "configuration": {
+      "effort": "max",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/creative-writing",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 427,
+    "component": "writing",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-012",
+    "model_id": "google/gemini-4-carbon",
+    "revision": "gemini-4-carbon",
+    "benchmark": "Arena Text/creative-writing",
+    "raw_score": 1,
+    "metric": "rank",
+    "workloads": [
+      "creative writing"
+    ],
+    "configuration": {
+      "effort": "high",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/creative-writing",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 427,
+    "component": "writing",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-013",
+    "model_id": "google/gemini-4-neon",
+    "revision": "gemini-4-neon",
+    "benchmark": "Arena Text/creative-writing",
+    "raw_score": 6,
+    "metric": "rank",
+    "workloads": [
+      "creative writing"
+    ],
+    "configuration": {
+      "effort": "xhigh",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/creative-writing",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 427,
+    "component": "writing",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-014",
+    "model_id": "anthropic/claude-fable-5-2",
+    "revision": "claude-fable-5-2",
+    "benchmark": "Arena Text/creative-writing",
+    "raw_score": 4,
+    "metric": "rank",
+    "workloads": [
+      "creative writing"
+    ],
+    "configuration": {
+      "effort": "max",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/creative-writing",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 427,
+    "component": "writing",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-015",
+    "model_id": "anthropic/claude-opus-5-5",
+    "revision": "claude-opus-5-5",
+    "benchmark": "Arena Text/creative-writing",
+    "raw_score": 5,
+    "metric": "rank",
+    "workloads": [
+      "creative writing"
+    ],
+    "configuration": {
+      "effort": "high",
+      "harness": "Arena"
+    },
+    "source_url": "https://arena.ai/leaderboard/chat/text/creative-writing",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Human preferences, overlapping rank intervals and style bias. Board dated Dec 15.",
+    "population": 427,
+    "component": "writing",
+    "snapshot": "2026-12-15",
+    "family": "arena"
+  },
+  {
+    "id": "obs-016",
+    "model_id": "openai/gpt-6.3-astra",
+    "revision": "gpt-6.3-astra",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 68.2,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Codex",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 2.1,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-017",
+    "model_id": "openai/gpt-6.2-sol",
+    "revision": "gpt-6.2-sol",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 61.5,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Codex",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 2.8,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-018",
+    "model_id": "openai/gpt-6.1-terra",
+    "revision": "gpt-6.1-terra",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 53.3,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Codex",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 3.1,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-019",
+    "model_id": "openai/gpt-6-luna",
+    "revision": "gpt-6-luna",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 15.2,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Codex",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 2.7,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-020",
+    "model_id": "anthropic/claude-fable-5-2",
+    "revision": "claude-fable-5-2",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 65.8,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Claude Code",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 2.8,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-021",
+    "model_id": "anthropic/claude-opus-5-5",
+    "revision": "claude-opus-5-5",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 65.8,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Claude Code",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 3.1,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-022",
+    "model_id": "anthropic/claude-sonnet-5-5",
+    "revision": "claude-sonnet-5-5",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 63.9,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Claude Code",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 3,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-023",
+    "model_id": "anthropic/claude-haiku-5-5",
+    "revision": "claude-haiku-5-5",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 40,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Claude Code",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 3.6,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-024",
+    "model_id": "google/gemini-4-carbon",
+    "revision": "gemini-4-carbon",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 64.5,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Antigravity CLI",
+      "effort": "high"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 3.2,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-025",
+    "model_id": "google/gemini-4-neon",
+    "revision": "gemini-4-neon",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 61.2,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Antigravity CLI",
+      "effort": "xhigh"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 2.8,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-026",
+    "model_id": "deepseek/deepseek-flash",
+    "revision": "DeepSeek-V4.1-Flash-1214",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 57,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Claude Code",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 3.6,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-027",
+    "model_id": "deepseek/deepseek-v4-pro",
+    "revision": "DeepSeek-V4-Pro-0813",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 6.7,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Claude Code",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 2.5,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-028",
+    "model_id": "mistral/mistral-large-4",
+    "revision": "mistral-large-4-0",
+    "benchmark": "Terminal-Bench 4.1",
+    "raw_score": 27.6,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "harness": "Claude Code",
+      "effort": "max"
+    },
+    "source_url": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Measures the complete terminal agent. Only use within the selected harness.",
+    "ci95_half_width": 3.9,
+    "family": "terminal",
+    "component": "terminal"
+  },
+  {
+    "id": "obs-029",
+    "model_id": "groq/openai/gpt-oss-120b",
+    "revision": "openai/gpt-oss-120b",
+    "benchmark": "AIME 2025",
+    "raw_score": 50.4,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": "low",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-030",
+    "model_id": "groq/openai/gpt-oss-120b",
+    "revision": "openai/gpt-oss-120b",
+    "benchmark": "GPQA Diamond",
+    "raw_score": 67.1,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "low",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-031",
+    "model_id": "groq/openai/gpt-oss-120b",
+    "revision": "openai/gpt-oss-120b",
+    "benchmark": "AIME 2025",
+    "raw_score": 80,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": "medium",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-032",
+    "model_id": "groq/openai/gpt-oss-120b",
+    "revision": "openai/gpt-oss-120b",
+    "benchmark": "GPQA Diamond",
+    "raw_score": 73.1,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "medium",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-033",
+    "model_id": "groq/openai/gpt-oss-120b",
+    "revision": "openai/gpt-oss-120b",
+    "benchmark": "AIME 2025",
+    "raw_score": 92.5,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": "high",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-034",
+    "model_id": "groq/openai/gpt-oss-120b",
+    "revision": "openai/gpt-oss-120b",
+    "benchmark": "GPQA Diamond",
+    "raw_score": 80.1,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "high",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-035",
+    "model_id": "groq/openai/gpt-oss-20b",
+    "revision": "openai/gpt-oss-20b",
+    "benchmark": "AIME 2025",
+    "raw_score": 37.1,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": "low",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-036",
+    "model_id": "groq/openai/gpt-oss-20b",
+    "revision": "openai/gpt-oss-20b",
+    "benchmark": "GPQA Diamond",
+    "raw_score": 56.8,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "low",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-037",
+    "model_id": "groq/openai/gpt-oss-20b",
+    "revision": "openai/gpt-oss-20b",
+    "benchmark": "AIME 2025",
+    "raw_score": 72.1,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": "medium",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-038",
+    "model_id": "groq/openai/gpt-oss-20b",
+    "revision": "openai/gpt-oss-20b",
+    "benchmark": "GPQA Diamond",
+    "raw_score": 66,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "medium",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-039",
+    "model_id": "groq/openai/gpt-oss-20b",
+    "revision": "openai/gpt-oss-20b",
+    "benchmark": "AIME 2025",
+    "raw_score": 91.7,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": "high",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-040",
+    "model_id": "groq/openai/gpt-oss-20b",
+    "revision": "openai/gpt-oss-20b",
+    "benchmark": "GPQA Diamond",
+    "raw_score": 71.5,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "high",
+      "tools": false
+    },
+    "source_url": "https://deploymentsafety.openai.com/gpt-oss/a2",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "OpenAI model card. Hosted Groq deployment equivalence unknown."
+  },
+  {
+    "id": "obs-041",
+    "model_id": "mistral/ministral-14b-2512",
+    "revision": "ministral-14b-2512",
+    "benchmark": "MATH Maj@1",
+    "raw_score": 0.904,
+    "metric": "fraction",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "variant": "Instruct 2512"
+    },
+    "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Model card only. Separate reasoning weights excluded."
+  },
+  {
+    "id": "obs-042",
+    "model_id": "mistral/ministral-14b-2512",
+    "revision": "ministral-14b-2512",
+    "benchmark": "Arena Hard",
+    "raw_score": 0.551,
+    "metric": "fraction",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "variant": "Instruct 2512"
+    },
+    "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Model card only. Separate reasoning weights excluded."
+  },
+  {
+    "id": "obs-043",
+    "model_id": "mistral/ministral-8b-2512",
+    "revision": "ministral-8b-2512",
+    "benchmark": "MATH Maj@1",
+    "raw_score": 0.876,
+    "metric": "fraction",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "variant": "Instruct 2512"
+    },
+    "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Model card only. Separate reasoning weights excluded."
+  },
+  {
+    "id": "obs-044",
+    "model_id": "mistral/ministral-8b-2512",
+    "revision": "ministral-8b-2512",
+    "benchmark": "Arena Hard",
+    "raw_score": 0.509,
+    "metric": "fraction",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "variant": "Instruct 2512"
+    },
+    "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Model card only. Separate reasoning weights excluded."
+  },
+  {
+    "id": "obs-045",
+    "model_id": "mistral/ministral-3b-2512",
+    "revision": "ministral-3b-2512",
+    "benchmark": "MATH Maj@1",
+    "raw_score": 0.83,
+    "metric": "fraction",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "variant": "Instruct 2512"
+    },
+    "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Model card only. Separate reasoning weights excluded."
+  },
+  {
+    "id": "obs-046",
+    "model_id": "mistral/ministral-3b-2512",
+    "revision": "ministral-3b-2512",
+    "benchmark": "Arena Hard",
+    "raw_score": 0.305,
+    "metric": "fraction",
+    "workloads": [
+      "chat"
+    ],
+    "configuration": {
+      "variant": "Instruct 2512"
+    },
+    "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Model card only. Separate reasoning weights excluded."
+  },
+  {
+    "id": "obs-047",
+    "model_id": "mistral/mistral-small-2603",
+    "revision": "mistral-small-2603",
+    "benchmark": "AA-LCR",
+    "raw_score": 0.72,
+    "metric": "fraction",
+    "workloads": [
+      "RAG/Q&A"
+    ],
+    "configuration": {
+      "effort": "high"
+    },
+    "source_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Vendor report, no matching comparison cohort."
+  },
+  {
+    "id": "obs-048",
+    "model_id": "google/gemini-3.1-flash-lite",
+    "revision": "gemini-3.1-flash-lite",
+    "benchmark": "MRCR v2 8-needle 128k average",
+    "raw_score": 60.1,
+    "metric": "percent",
+    "workloads": [
+      "RAG/Q&A"
+    ],
+    "configuration": {
+      "effort": "high"
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "March 2026 model card. Deployment match needs review."
+  },
+  {
+    "id": "obs-049",
+    "model_id": "google/gemini-3.1-flash-lite",
+    "revision": "gemini-3.1-flash-lite",
+    "benchmark": "MRCR v2 8-needle 1M pointwise",
+    "raw_score": 12.3,
+    "metric": "percent",
+    "workloads": [
+      "RAG/Q&A"
+    ],
+    "configuration": {
+      "effort": "high"
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "March 2026 model card. Deployment match needs review."
+  },
+  {
+    "id": "obs-050",
+    "model_id": "google/gemini-3.1-flash-lite",
+    "revision": "gemini-3.1-flash-lite",
+    "benchmark": "GPQA Diamond",
+    "raw_score": 86.9,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "high"
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "March 2026 model card. Deployment match needs review."
+  },
+  {
+    "id": "obs-051",
+    "model_id": "google/gemini-3.1-flash-lite",
+    "revision": "gemini-3.1-flash-lite",
+    "benchmark": "LiveCodeBench Jan-May 2025",
+    "raw_score": 72,
+    "metric": "percent",
+    "workloads": [
+      "code generation"
+    ],
+    "configuration": {
+      "effort": "high"
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "March 2026 model card. Deployment match needs review."
+  },
+  {
+    "id": "obs-052",
+    "model_id": "google/gemini-4-carbon",
+    "revision": "gemini-4-carbon",
+    "benchmark": "GraphWalks BFS 256k-1M F1",
+    "raw_score": 96.2,
+    "metric": "percent",
+    "workloads": [
+      "RAG/Q&A"
+    ],
+    "configuration": {
+      "effort": null
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Vendor card. Effort not established."
+  },
+  {
+    "id": "obs-053",
+    "model_id": "google/gemini-4-neon",
+    "revision": "gemini-4-neon",
+    "benchmark": "RiemannBench",
+    "raw_score": 84,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": null
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Vendor card. Effort not established."
+  },
+  {
+    "id": "obs-054",
+    "model_id": "google/gemini-4-carbon",
+    "revision": "gemini-4-carbon",
+    "benchmark": "RiemannBench",
+    "raw_score": 80,
+    "metric": "percent",
+    "workloads": [
+      "mathematics"
+    ],
+    "configuration": {
+      "effort": null
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Vendor card. Effort not established."
+  },
+  {
+    "id": "obs-055",
+    "model_id": "google/gemini-4-neon",
+    "revision": "gemini-4-neon",
+    "benchmark": "AutomationBench",
+    "raw_score": 56.3,
+    "metric": "percent",
+    "workloads": [
+      "agentic/multi-step"
+    ],
+    "configuration": {
+      "effort": null
+    },
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Vendor card. Effort not established."
+  },
+  {
+    "id": "obs-056",
+    "model_id": "openai/gpt-6.3-astra",
+    "revision": "gpt-6.3-astra",
+    "benchmark": "HLE-Diamond Reasoning",
+    "raw_score": 86.6,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "max",
+      "fallback": null
+    },
+    "source_url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Reasoning subset. Incomplete cohort."
+  },
+  {
+    "id": "obs-057",
+    "model_id": "anthropic/claude-fable-5-2",
+    "revision": "claude-fable-5-2",
+    "benchmark": "HLE-Diamond Reasoning",
+    "raw_score": 85.6,
+    "metric": "percent",
+    "workloads": [
+      "complex reasoning"
+    ],
+    "configuration": {
+      "effort": "max",
+      "fallback": "default"
+    },
+    "source_url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Reasoning subset. Incomplete cohort."
+  },
+  {
+    "id": "obs-058",
+    "model_id": "deepseek/deepseek-v4-pro",
+    "revision": "DeepSeek-V4-Pro-0813",
+    "benchmark": "Toolathlon-Verified",
+    "raw_score": 74.1,
+    "metric": "percent",
+    "workloads": [
+      "agentic/multi-step"
+    ],
+    "configuration": {
+      "effort": null
+    },
+    "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+    "evaluation_date": null,
+    "retrieved_on": "2026-12-18",
+    "limitations": "Provider report. Tool harness needs review."
+  }
+]

@@ -1,0 +1,1 @@
+{"name":"token-trim","private":true,"scripts":{"dev":"next dev","start":"next start","build":"next build","typecheck":"tsc --noEmit"},"dependencies":{"next":"^16.0.0","react":"^19.2.0","react-dom":"^19.2.0"},"devDependencies":{"@types/node":"^22","@types/react":"^19","@types/react-dom":"^19","prettier":"^3.10.3","typescript":"^5.9.0"}}

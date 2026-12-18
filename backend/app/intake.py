@@ -4,10 +4,11 @@ import os
 from decimal import Decimal
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.registry.loader import MODELS, resolve
+from app.reports import reserve
 from app.schemas.workload import Line
 
 router = APIRouter()
@@ -103,12 +104,15 @@ def extraction_schema():
 
 
 @router.post('/api/v1/intake')
-async def intake(request: IntakeRequest):
+async def intake(request: IntakeRequest, client_request: Request):
     key = os.getenv('GROQ_API_KEY', '').strip()
     if not key:
         raise HTTPException(
             503, 'AI intake is not configured. Set GROQ_API_KEY in the backend environment.')
     model = os.getenv('GROQ_MODEL', 'openai/gpt-oss-120b')
+    if model not in ("openai/gpt-oss-120b","openai/gpt-oss-20b"):
+        raise HTTPException(503,"Intake model outside the approved budget.")
+    reserve(client_request,"ai")
     schema = extraction_schema()
     strict = model in ('openai/gpt-oss-120b', 'openai/gpt-oss-20b')
     payload = {

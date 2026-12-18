@@ -1,7 +1,7 @@
 # TokenTrim — Product Requirements Document
 
-**Version:** 0.1  
-**Status:** Planning  
+**Version:** 0.2  
+**Status:** Original product targets plus implementation notes below  
 **Project:** LLM Cost Optimizer
 
 ## 1. Product Overview
@@ -31,14 +31,14 @@ The application provides transparent, evidence-backed recommendations while serv
 | Component | Technology |
 |---|---|
 | Frontend | Next.js, TypeScript |
-| Styling | Tailwind CSS, shadcn/ui |
+| Styling | Custom CSS |
 | Visualization | Recharts |
 | Backend | FastAPI, Python |
-| Validation | Pydantic, Zod |
+| Validation | Pydantic |
 | Database | PostgreSQL (Neon) |
 | AI Intake | Groq API |
 | Email | Resend |
-| Testing | Pytest, Vitest |
+| Testing | Pytest, TypeScript and local browser checks |
 | CI/CD | GitHub Actions |
 | Deployment | Vercel, Render |
 
@@ -268,11 +268,12 @@ Deployment must depend on successful required checks. CI should be introduced du
 |---|---|---|
 | GET | /api/v1/models | Model registry |
 | POST | /api/v1/intake | AI workload extraction |
-| POST | /api/v1/optimize | Calculate optimization |
-| POST | /api/v1/reports | Persist report |
+| POST | /api/v2/alternatives | Compare within a tier |
+| POST | /api/v2/calculate | Calculate optimization |
+| GET | /api/v2/rankings | Task rankings |
+| POST | /api/v2/reports | Persist report, optional lead and price-drop interest |
 | GET | /api/v1/reports/{id} | Public report |
-| POST | /api/v1/leads | Capture lead and send email |
-| POST | /api/v1/alerts | Price-drop signup |
+
 
 ## 9. Repository Structure
 
@@ -360,3 +361,8 @@ These are future scaling decisions, not additional MVP infrastructure requiremen
 - Submission requirements verified.
 
 Bonus features are considered only after the mandatory MVP is complete.
+
+
+## Implementation review, 18 December 2026
+
+The v2 calculator separates single-tier bill comparisons from multi-line audits. The web client uses the same task catalog for both flows and rankings. Reporting recalculates the selected model on the server. See ARCHITECTURE.md, MODEL_TIERS.md and LOGIC.md. Public deployment, production email delivery, external Lighthouse checks, customer interviews and personal retrospective answers require separate verification.

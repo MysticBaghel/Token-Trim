@@ -1,18 +1,78 @@
 {
-  "version": "2026-12-17",
-  "benchmark": {
-    "name": "BenchLM BenchAlign v5",
-    "url": "https://benchlm.ai/",
-    "retrieved_on": "2026-12-17",
-    "snapshot": "2026-12-16",
-    "note": "Public category and overall scores from BenchLM, a benchmark aggregator. BenchLM is a proxy, not a workload guarantee."
+  "version": "2026-12-18.1",
+  "tasks": [
+    "chat",
+    "creative writing",
+    "code generation",
+    "complex reasoning",
+    "mathematics",
+    "summarisation",
+    "extraction",
+    "classification",
+    "RAG/Q&A",
+    "agentic/multi-step",
+    "classification/extraction"
+  ],
+  "weights": {
+    "chat": {
+      "preference": 60,
+      "instructions": 40
+    },
+    "creative writing": {
+      "writing": 70,
+      "blind": 30
+    },
+    "code generation": {
+      "execution": 50,
+      "repository": 30,
+      "debug": 20
+    },
+    "complex reasoning": {
+      "hle": 45,
+      "gpqa": 35,
+      "livebench": 20
+    },
+    "mathematics": {
+      "matharena": 50,
+      "aime": 30,
+      "advanced": 20
+    },
+    "summarisation": {
+      "faithfulness": 50,
+      "coverage": 30,
+      "brevity": 20
+    },
+    "extraction": {
+      "field_f1": 60,
+      "exact": 25,
+      "schema": 15
+    },
+    "classification": {
+      "macro_f1": 70,
+      "recall": 30
+    },
+    "RAG/Q&A": {
+      "grounding": 45,
+      "retrieval": 35,
+      "citation": 20
+    },
+    "agentic/multi-step": {
+      "tools": 40,
+      "completion": 40,
+      "recovery": 20
+    },
+    "classification/extraction": {
+      "classification": 50,
+      "extraction": 50
+    }
   },
   "thresholds": {
-    "frontier": 85,
-    "adequate": 70,
-    "basic": 50
+    "frontier": 90,
+    "adequate": 60,
+    "basic": 30
   },
   "tiers": {
+    "unverified": 0,
     "unsupported": 0,
     "basic": 1,
     "adequate": 2,
@@ -23,817 +83,513 @@
     "good_enough": "adequate",
     "must_stay_frontier": "frontier"
   },
-  "tasks": [
-    "chat",
-    "classification/extraction",
-    "summarisation",
-    "code generation",
-    "RAG/Q&A",
-    "agentic/multi-step"
-  ],
-  "task_benchmarks": {
-    "chat": {
-      "field": "overall",
-      "label": "BenchAlign overall",
-      "source": "https://benchlm.ai/models/<slug>"
-    },
-    "classification/extraction": {
-      "field": "instructionFollowing",
-      "label": "Instruction Following",
-      "source": "https://benchlm.ai/models/<slug>"
-    },
-    "summarisation": {
-      "field": "knowledge",
-      "label": "Knowledge",
-      "source": "https://benchlm.ai/models/<slug>"
-    },
-    "code generation": {
-      "field": "coding",
-      "label": "Coding",
-      "source": "https://benchlm.ai/models/<slug>"
-    },
-    "RAG/Q&A": {
-      "field": "knowledge",
-      "label": "Knowledge",
-      "source": "https://benchlm.ai/models/<slug>"
-    },
-    "agentic/multi-step": {
-      "field": "agentic",
-      "label": "Agentic",
-      "source": "https://benchlm.ai/models/<slug>"
-    }
-  },
   "models": {
     "openai/gpt-6.3-astra": {
       "chat": {
-        "tier": "frontier",
-        "score": 94.7,
+        "score": 99.6971,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "preference": 99.88372093023256,
+          "instructions": 99.41724941724942
+        },
+        "configuration": {
+          "effort": "max",
+          "harness": "Arena"
+        },
+        "revision": "gpt-6.3-astra",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-6-3-astra"
+          "https://arena.ai/leaderboard/chat/text",
+          "https://arena.ai/leaderboard/chat/text/instruction-following"
         ],
-        "reason": "BenchLM BenchAlign overall score 94.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-001",
+          "obs-006"
+        ],
+        "reason": "100% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       },
-      "classification/extraction": {
-        "tier": "frontier",
-        "score": 88.7,
+      "creative writing": {
+        "score": 99.4145,
+        "tier": "adequate",
+        "coverage": 70,
+        "confidence": "medium",
+        "components": {
+          "writing": 99.41451990632318
+        },
+        "configuration": {
+          "effort": "max",
+          "harness": "Arena"
+        },
+        "revision": "gpt-6.3-astra",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-6-3-astra"
+          "https://arena.ai/leaderboard/chat/text/creative-writing"
         ],
-        "reason": "BenchLM Instruction Following score 88.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "frontier",
-        "score": 87.3,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-3-astra"
+        "records": [
+          "obs-011"
         ],
-        "reason": "BenchLM Knowledge score 87.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "frontier",
-        "score": 96.1,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-3-astra"
-        ],
-        "reason": "BenchLM Coding score 96.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "frontier",
-        "score": 87.3,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-3-astra"
-        ],
-        "reason": "BenchLM Knowledge score 87.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "frontier",
-        "score": 93.4,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-3-astra"
-        ],
-        "reason": "BenchLM Agentic score 93.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "reason": "70% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       }
     },
-    "openai/gpt-6.2-sol": {
-      "chat": {
-        "tier": "frontier",
-        "score": 85.6,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-2-sol"
-        ],
-        "reason": "BenchLM BenchAlign overall score 85.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "adequate",
-        "score": 76.7,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-2-sol"
-        ],
-        "reason": "BenchLM Instruction Following score 76.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "adequate",
-        "score": 83,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-2-sol"
-        ],
-        "reason": "BenchLM Knowledge score 83/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "adequate",
-        "score": 82.5,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-2-sol"
-        ],
-        "reason": "BenchLM Coding score 82.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "adequate",
-        "score": 83,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-2-sol"
-        ],
-        "reason": "BenchLM Knowledge score 83/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "frontier",
-        "score": 87.1,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-2-sol"
-        ],
-        "reason": "BenchLM Agentic score 87.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
-    "openai/gpt-6.1-terra": {
-      "chat": {
-        "tier": "adequate",
-        "score": 80.8,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-1-terra"
-        ],
-        "reason": "BenchLM BenchAlign overall score 80.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "adequate",
-        "score": 73.3,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-1-terra"
-        ],
-        "reason": "BenchLM Instruction Following score 73.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "adequate",
-        "score": 75.9,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-1-terra"
-        ],
-        "reason": "BenchLM Knowledge score 75.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "adequate",
-        "score": 80.6,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-1-terra"
-        ],
-        "reason": "BenchLM Coding score 80.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "adequate",
-        "score": 75.9,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-1-terra"
-        ],
-        "reason": "BenchLM Knowledge score 75.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "adequate",
-        "score": 83.1,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-1-terra"
-        ],
-        "reason": "BenchLM Agentic score 83.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
-    "openai/gpt-6-luna": {
-      "chat": {
-        "tier": "basic",
-        "score": 61.3,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-luna"
-        ],
-        "reason": "BenchLM BenchAlign overall score 61.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "basic",
-        "score": 57.2,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-luna"
-        ],
-        "reason": "BenchLM Instruction Following score 57.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "basic",
-        "score": 63,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-luna"
-        ],
-        "reason": "BenchLM Knowledge score 63/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "basic",
-        "score": 62.5,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-luna"
-        ],
-        "reason": "BenchLM Coding score 62.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "basic",
-        "score": 63,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-luna"
-        ],
-        "reason": "BenchLM Knowledge score 63/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "basic",
-        "score": 63.3,
-        "sources": [
-          "https://benchlm.ai/models/gpt-6-luna"
-        ],
-        "reason": "BenchLM Agentic score 63.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
+    "openai/gpt-6.2-sol": {},
+    "openai/gpt-6.1-terra": {},
+    "openai/gpt-6-luna": {},
     "anthropic/claude-fable-5-2": {
       "chat": {
-        "tier": "frontier",
-        "score": 93.2,
+        "score": 98.44,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "preference": 98.72093023255813,
+          "instructions": 98.01864801864801
+        },
+        "configuration": {
+          "effort": "max",
+          "harness": "Arena"
+        },
+        "revision": "claude-fable-5-2",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/claude-fable-5-2"
+          "https://arena.ai/leaderboard/chat/text",
+          "https://arena.ai/leaderboard/chat/text/instruction-following"
         ],
-        "reason": "BenchLM BenchAlign overall score 93.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-004",
+          "obs-009"
+        ],
+        "reason": "100% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       },
-      "classification/extraction": {
-        "tier": "frontier",
-        "score": 87.7,
+      "creative writing": {
+        "score": 99.1803,
+        "tier": "adequate",
+        "coverage": 70,
+        "confidence": "medium",
+        "components": {
+          "writing": 99.18032786885246
+        },
+        "configuration": {
+          "effort": "max",
+          "harness": "Arena"
+        },
+        "revision": "claude-fable-5-2",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/claude-fable-5-2"
+          "https://arena.ai/leaderboard/chat/text/creative-writing"
         ],
-        "reason": "BenchLM Instruction Following score 87.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "frontier",
-        "score": 92.1,
-        "sources": [
-          "https://benchlm.ai/models/claude-fable-5-2"
+        "records": [
+          "obs-014"
         ],
-        "reason": "BenchLM Knowledge score 92.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "frontier",
-        "score": 92.4,
-        "sources": [
-          "https://benchlm.ai/models/claude-fable-5-2"
-        ],
-        "reason": "BenchLM Coding score 92.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "frontier",
-        "score": 92.1,
-        "sources": [
-          "https://benchlm.ai/models/claude-fable-5-2"
-        ],
-        "reason": "BenchLM Knowledge score 92.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "frontier",
-        "score": 92.8,
-        "sources": [
-          "https://benchlm.ai/models/claude-fable-5-2"
-        ],
-        "reason": "BenchLM Agentic score 92.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "reason": "70% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       }
     },
     "anthropic/claude-opus-5-5": {
       "chat": {
+        "score": 98.6734,
         "tier": "adequate",
-        "score": 82.4,
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "preference": 98.48837209302326,
+          "instructions": 98.95104895104895
+        },
+        "configuration": {
+          "effort": "high",
+          "harness": "Arena"
+        },
+        "revision": "claude-opus-5-5",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/claude-opus-5-5"
+          "https://arena.ai/leaderboard/chat/text",
+          "https://arena.ai/leaderboard/chat/text/instruction-following"
         ],
-        "reason": "BenchLM BenchAlign overall score 82.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-005",
+          "obs-010"
+        ],
+        "reason": "100% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       },
-      "classification/extraction": {
+      "creative writing": {
+        "score": 98.9461,
         "tier": "adequate",
-        "score": 76,
+        "coverage": 70,
+        "confidence": "medium",
+        "components": {
+          "writing": 98.94613583138174
+        },
+        "configuration": {
+          "effort": "high",
+          "harness": "Arena"
+        },
+        "revision": "claude-opus-5-5",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/claude-opus-5-5"
+          "https://arena.ai/leaderboard/chat/text/creative-writing"
         ],
-        "reason": "BenchLM Instruction Following score 76/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "adequate",
-        "score": 71.8,
-        "sources": [
-          "https://benchlm.ai/models/claude-opus-5-5"
+        "records": [
+          "obs-015"
         ],
-        "reason": "BenchLM Knowledge score 71.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "frontier",
-        "score": 87.6,
-        "sources": [
-          "https://benchlm.ai/models/claude-opus-5-5"
-        ],
-        "reason": "BenchLM Coding score 87.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "adequate",
-        "score": 71.8,
-        "sources": [
-          "https://benchlm.ai/models/claude-opus-5-5"
-        ],
-        "reason": "BenchLM Knowledge score 71.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "frontier",
-        "score": 87,
-        "sources": [
-          "https://benchlm.ai/models/claude-opus-5-5"
-        ],
-        "reason": "BenchLM Agentic score 87/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "reason": "70% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       }
     },
-    "anthropic/claude-sonnet-5-5": {
-      "chat": {
-        "tier": "adequate",
-        "score": 77.4,
-        "sources": [
-          "https://benchlm.ai/models/claude-sonnet-5-5"
-        ],
-        "reason": "BenchLM BenchAlign overall score 77.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "basic",
-        "score": 69.7,
-        "sources": [
-          "https://benchlm.ai/models/claude-sonnet-5-5"
-        ],
-        "reason": "BenchLM Instruction Following score 69.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "basic",
-        "score": 63.1,
-        "sources": [
-          "https://benchlm.ai/models/claude-sonnet-5-5"
-        ],
-        "reason": "BenchLM Knowledge score 63.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "frontier",
-        "score": 86,
-        "sources": [
-          "https://benchlm.ai/models/claude-sonnet-5-5"
-        ],
-        "reason": "BenchLM Coding score 86/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "basic",
-        "score": 63.1,
-        "sources": [
-          "https://benchlm.ai/models/claude-sonnet-5-5"
-        ],
-        "reason": "BenchLM Knowledge score 63.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "adequate",
-        "score": 81.3,
-        "sources": [
-          "https://benchlm.ai/models/claude-sonnet-5-5"
-        ],
-        "reason": "BenchLM Agentic score 81.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
-    "anthropic/claude-haiku-5-5": {
-      "chat": {
-        "tier": "basic",
-        "score": 63.2,
-        "sources": [
-          "https://benchlm.ai/models/claude-haiku-5-5"
-        ],
-        "reason": "BenchLM BenchAlign overall score 63.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "basic",
-        "score": 58.1,
-        "sources": [
-          "https://benchlm.ai/models/claude-haiku-5-5"
-        ],
-        "reason": "BenchLM Instruction Following score 58.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "basic",
-        "score": 50.2,
-        "sources": [
-          "https://benchlm.ai/models/claude-haiku-5-5"
-        ],
-        "reason": "BenchLM Knowledge score 50.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "basic",
-        "score": 66.9,
-        "sources": [
-          "https://benchlm.ai/models/claude-haiku-5-5"
-        ],
-        "reason": "BenchLM Coding score 66.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "basic",
-        "score": 50.2,
-        "sources": [
-          "https://benchlm.ai/models/claude-haiku-5-5"
-        ],
-        "reason": "BenchLM Knowledge score 50.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "basic",
-        "score": 68.1,
-        "sources": [
-          "https://benchlm.ai/models/claude-haiku-5-5"
-        ],
-        "reason": "BenchLM Agentic score 68.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
+    "anthropic/claude-sonnet-5-5": {},
+    "anthropic/claude-haiku-5-5": {},
     "google/gemini-4-carbon": {
       "chat": {
-        "tier": "frontier",
-        "score": 88.6,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-carbon"
-        ],
-        "reason": "BenchLM BenchAlign overall score 88.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
+        "score": 99.7441,
         "tier": "adequate",
-        "score": 82.9,
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "preference": 99.65116279069768,
+          "instructions": 99.88344988344988
+        },
+        "configuration": {
+          "effort": "high",
+          "harness": "Arena"
+        },
+        "revision": "gemini-4-carbon",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gemini-4-carbon"
+          "https://arena.ai/leaderboard/chat/text",
+          "https://arena.ai/leaderboard/chat/text/instruction-following"
         ],
-        "reason": "BenchLM Instruction Following score 82.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-002",
+          "obs-007"
+        ],
+        "reason": "100% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       },
-      "summarisation": {
+      "creative writing": {
+        "score": 99.8829,
         "tier": "adequate",
-        "score": 83.6,
+        "coverage": 70,
+        "confidence": "medium",
+        "components": {
+          "writing": 99.88290398126463
+        },
+        "configuration": {
+          "effort": "high",
+          "harness": "Arena"
+        },
+        "revision": "gemini-4-carbon",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gemini-4-carbon"
+          "https://arena.ai/leaderboard/chat/text/creative-writing"
         ],
-        "reason": "BenchLM Knowledge score 83.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "frontier",
-        "score": 91.8,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-carbon"
+        "records": [
+          "obs-012"
         ],
-        "reason": "BenchLM Coding score 91.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "adequate",
-        "score": 83.6,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-carbon"
-        ],
-        "reason": "BenchLM Knowledge score 83.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "frontier",
-        "score": 88.8,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-carbon"
-        ],
-        "reason": "BenchLM Agentic score 88.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "reason": "70% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       }
     },
     "google/gemini-4-neon": {
       "chat": {
-        "tier": "frontier",
-        "score": 92.5,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-neon"
-        ],
-        "reason": "BenchLM BenchAlign overall score 92.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "frontier",
-        "score": 87.5,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-neon"
-        ],
-        "reason": "BenchLM Instruction Following score 87.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "frontier",
-        "score": 88.5,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-neon"
-        ],
-        "reason": "BenchLM Knowledge score 88.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "frontier",
-        "score": 92.4,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-neon"
-        ],
-        "reason": "BenchLM Coding score 92.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "frontier",
-        "score": 88.5,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-neon"
-        ],
-        "reason": "BenchLM Knowledge score 88.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "frontier",
-        "score": 92.2,
-        "sources": [
-          "https://benchlm.ai/models/gemini-4-neon"
-        ],
-        "reason": "BenchLM Agentic score 92.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
-    "google/gemini-3.1-flash-lite": {
-      "chat": {
-        "tier": "unsupported",
-        "score": 42.5,
-        "sources": [
-          "https://benchlm.ai/models/gemini-3-1-flash-lite"
-        ],
-        "reason": "BenchLM BenchAlign overall score 42.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "unsupported",
-        "score": 39.4,
-        "sources": [
-          "https://benchlm.ai/models/gemini-3-1-flash-lite"
-        ],
-        "reason": "BenchLM Instruction Following score 39.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "unsupported",
-        "score": 48.2,
-        "sources": [
-          "https://benchlm.ai/models/gemini-3-1-flash-lite"
-        ],
-        "reason": "BenchLM Knowledge score 48.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "unsupported",
-        "score": 40.7,
-        "sources": [
-          "https://benchlm.ai/models/gemini-3-1-flash-lite"
-        ],
-        "reason": "BenchLM Coding score 40.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "unsupported",
-        "score": 48.2,
-        "sources": [
-          "https://benchlm.ai/models/gemini-3-1-flash-lite"
-        ],
-        "reason": "BenchLM Knowledge score 48.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "unsupported",
-        "score": 40.8,
-        "sources": [
-          "https://benchlm.ai/models/gemini-3-1-flash-lite"
-        ],
-        "reason": "BenchLM Agentic score 40.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
-    "deepseek/deepseek-flash": {
-      "chat": {
+        "score": 99.0458,
         "tier": "adequate",
-        "score": 78.0,
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "preference": 98.95348837209302,
+          "instructions": 99.18414918414918
+        },
+        "configuration": {
+          "effort": "xhigh",
+          "harness": "Arena"
+        },
+        "revision": "gemini-4-neon",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/deepseek-v4-1-flash-1214"
+          "https://arena.ai/leaderboard/chat/text",
+          "https://arena.ai/leaderboard/chat/text/instruction-following"
         ],
-        "reason": "BenchLM BenchAlign overall score 78.0/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "frontier",
-        "score": 85.9,
-        "sources": [
-          "https://benchlm.ai/models/deepseek-v4-1-flash-1214"
+        "records": [
+          "obs-003",
+          "obs-008"
         ],
-        "reason": "BenchLM Coding score 85.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "reason": "100% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       },
-      "agentic/multi-step": {
+      "creative writing": {
+        "score": 98.7119,
         "tier": "adequate",
-        "score": 74.2,
+        "coverage": 70,
+        "confidence": "medium",
+        "components": {
+          "writing": 98.711943793911
+        },
+        "configuration": {
+          "effort": "xhigh",
+          "harness": "Arena"
+        },
+        "revision": "gemini-4-neon",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/deepseek-v4-1-flash-1214"
+          "https://arena.ai/leaderboard/chat/text/creative-writing"
         ],
-        "reason": "BenchLM Agentic score 74.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-013"
+        ],
+        "reason": "70% coverage, medium confidence. Human preferences, overlapping rank intervals and style bias. Board dated Dec 15."
       }
     },
-    "deepseek/deepseek-v4-pro": {
-      "chat": {
-        "tier": "basic",
-        "score": 61.5,
-        "sources": [
-          "https://benchlm.ai/models/deepseek-v4-pro"
-        ],
-        "reason": "BenchLM BenchAlign overall score 61.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "basic",
-        "score": 56.6,
-        "sources": [
-          "https://benchlm.ai/models/deepseek-v4-pro"
-        ],
-        "reason": "BenchLM Instruction Following score 56.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "basic",
-        "score": 59.9,
-        "sources": [
-          "https://benchlm.ai/models/deepseek-v4-pro"
-        ],
-        "reason": "BenchLM Knowledge score 59.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "basic",
-        "score": 57.8,
-        "sources": [
-          "https://benchlm.ai/models/deepseek-v4-pro"
-        ],
-        "reason": "BenchLM Coding score 57.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "basic",
-        "score": 59.9,
-        "sources": [
-          "https://benchlm.ai/models/deepseek-v4-pro"
-        ],
-        "reason": "BenchLM Knowledge score 59.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "basic",
-        "score": 61.3,
-        "sources": [
-          "https://benchlm.ai/models/deepseek-v4-pro"
-        ],
-        "reason": "BenchLM Agentic score 61.3/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
-    "mistral/mistral-large-4": {
-      "chat": {
-        "tier": "basic",
-        "score": 55.9,
-        "sources": [
-          "https://benchlm.ai/models/mistral-large-4"
-        ],
-        "reason": "BenchLM BenchAlign overall score 55.9/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "classification/extraction": {
-        "tier": "basic",
-        "score": 52.8,
-        "sources": [
-          "https://benchlm.ai/models/mistral-large-4"
-        ],
-        "reason": "BenchLM Instruction Following score 52.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "summarisation": {
-        "tier": "unsupported",
-        "score": 47.4,
-        "sources": [
-          "https://benchlm.ai/models/mistral-large-4"
-        ],
-        "reason": "BenchLM Knowledge score 47.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "code generation": {
-        "tier": "basic",
-        "score": 61.5,
-        "sources": [
-          "https://benchlm.ai/models/mistral-large-4"
-        ],
-        "reason": "BenchLM Coding score 61.5/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "unsupported",
-        "score": 47.4,
-        "sources": [
-          "https://benchlm.ai/models/mistral-large-4"
-        ],
-        "reason": "BenchLM Knowledge score 47.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "basic",
-        "score": 54.7,
-        "sources": [
-          "https://benchlm.ai/models/mistral-large-4"
-        ],
-        "reason": "BenchLM Agentic score 54.7/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      }
-    },
+    "google/gemini-3.1-flash-lite": {},
+    "deepseek/deepseek-flash": {},
+    "deepseek/deepseek-v4-pro": {},
+    "mistral/mistral-large-4": {},
     "mistral/mistral-small-2603": {},
     "mistral/ministral-14b-2512": {},
     "mistral/ministral-8b-2512": {},
     "mistral/ministral-3b-2512": {},
-    "groq/openai/gpt-oss-120b": {
-      "chat": {
-        "tier": "unsupported",
-        "score": 36.8,
+    "groq/openai/gpt-oss-120b": {},
+    "groq/openai/gpt-oss-20b": {}
+  },
+  "profiles": {
+    "Codex": {
+      "openai/gpt-6.3-astra": {
+        "score": 95.4545,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 95.45454545454545
+        },
+        "configuration": {
+          "harness": "Codex",
+          "effort": "max"
+        },
+        "revision": "gpt-6.3-astra",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-120b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM BenchAlign overall score 36.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-016"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       },
-      "classification/extraction": {
-        "tier": "unsupported",
-        "score": 32.6,
+      "openai/gpt-6.2-sol": {
+        "score": 77.2727,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 77.27272727272727
+        },
+        "configuration": {
+          "harness": "Codex",
+          "effort": "max"
+        },
+        "revision": "gpt-6.2-sol",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-120b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM Instruction Following score 32.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-017"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       },
-      "summarisation": {
-        "tier": "unsupported",
-        "score": 36.8,
+      "openai/gpt-6.1-terra": {
+        "score": 50.0,
+        "tier": "basic",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 50.0
+        },
+        "configuration": {
+          "harness": "Codex",
+          "effort": "max"
+        },
+        "revision": "gpt-6.1-terra",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-120b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM Knowledge score 36.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-018"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       },
-      "code generation": {
+      "openai/gpt-6-luna": {
+        "score": 4.5455,
         "tier": "unsupported",
-        "score": 40.1,
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 4.545454545454546
+        },
+        "configuration": {
+          "harness": "Codex",
+          "effort": "max"
+        },
+        "revision": "gpt-6-luna",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-120b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM Coding score 40.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "RAG/Q&A": {
-        "tier": "unsupported",
-        "score": 36.8,
-        "sources": [
-          "https://benchlm.ai/models/gpt-oss-120b"
+        "records": [
+          "obs-019"
         ],
-        "reason": "BenchLM Knowledge score 36.8/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
-      },
-      "agentic/multi-step": {
-        "tier": "unsupported",
-        "score": 30.4,
-        "sources": [
-          "https://benchlm.ai/models/gpt-oss-120b"
-        ],
-        "reason": "BenchLM Agentic score 30.4/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       }
     },
-    "groq/openai/gpt-oss-20b": {
-      "chat": {
-        "tier": "unsupported",
-        "score": 29.6,
+    "Claude Code": {
+      "anthropic/claude-fable-5-2": {
+        "score": 94.4444,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 94.44444444444444
+        },
+        "configuration": {
+          "harness": "Claude Code",
+          "effort": "max"
+        },
+        "revision": "claude-fable-5-2",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-20b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM BenchAlign overall score 29.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-020"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       },
-      "summarisation": {
-        "tier": "unsupported",
-        "score": 29.2,
+      "anthropic/claude-opus-5-5": {
+        "score": 94.4444,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 94.44444444444444
+        },
+        "configuration": {
+          "harness": "Claude Code",
+          "effort": "max"
+        },
+        "revision": "claude-opus-5-5",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-20b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM Knowledge score 29.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-021"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       },
-      "code generation": {
-        "tier": "unsupported",
-        "score": 32.1,
+      "anthropic/claude-sonnet-5-5": {
+        "score": 86.1111,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 86.11111111111111
+        },
+        "configuration": {
+          "harness": "Claude Code",
+          "effort": "max"
+        },
+        "revision": "claude-sonnet-5-5",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-20b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM Coding score 32.1/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-022"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       },
-      "RAG/Q&A": {
-        "tier": "unsupported",
-        "score": 29.2,
+      "anthropic/claude-haiku-5-5": {
+        "score": 41.6667,
+        "tier": "basic",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 41.666666666666664
+        },
+        "configuration": {
+          "harness": "Claude Code",
+          "effort": "max"
+        },
+        "revision": "claude-haiku-5-5",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-20b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM Knowledge score 29.2/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-023"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       },
-      "agentic/multi-step": {
-        "tier": "unsupported",
-        "score": 20.6,
+      "deepseek/deepseek-flash": {
+        "score": 69.4444,
+        "tier": "adequate",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 69.44444444444444
+        },
+        "configuration": {
+          "harness": "Claude Code",
+          "effort": "max"
+        },
+        "revision": "DeepSeek-V4.1-Flash-1214",
+        "checked": "2026-12-18",
         "sources": [
-          "https://benchlm.ai/models/gpt-oss-20b"
+          "https://www.tbench.ai/?efforts=all&version=4.1"
         ],
-        "reason": "BenchLM Agentic score 20.6/100 (snapshot 2026-12-16). Local bands: frontier >=85, adequate >=70, basic >=50."
+        "records": [
+          "obs-026"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
+      },
+      "deepseek/deepseek-v4-pro": {
+        "score": 2.7778,
+        "tier": "unsupported",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 2.7777777777777777
+        },
+        "configuration": {
+          "harness": "Claude Code",
+          "effort": "max"
+        },
+        "revision": "DeepSeek-V4-Pro-0813",
+        "checked": "2026-12-18",
+        "sources": [
+          "https://www.tbench.ai/?efforts=all&version=4.1"
+        ],
+        "records": [
+          "obs-027"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
+      },
+      "mistral/mistral-large-4": {
+        "score": 25.0,
+        "tier": "unsupported",
+        "coverage": 100,
+        "confidence": "medium",
+        "components": {
+          "terminal": 25.0
+        },
+        "configuration": {
+          "harness": "Claude Code",
+          "effort": "max"
+        },
+        "revision": "mistral-large-4-0",
+        "checked": "2026-12-18",
+        "sources": [
+          "https://www.tbench.ai/?efforts=all&version=4.1"
+        ],
+        "records": [
+          "obs-028"
+        ],
+        "reason": "100% coverage, medium confidence. Measures the complete terminal agent. Only use within the selected harness."
       }
     }
   }
