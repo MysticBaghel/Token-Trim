@@ -91,3 +91,58 @@ def test_provider_failure_and_quota(configured, monkeypatch):
     for _ in range(5):
         assert client.post(url, json=contact).json()["email_status"] == "failed"
     assert client.post(url, json=contact).status_code == 429
+
+
+@pytest.mark.parametrize("site", ["", "https://reports.example.org"])
+@pytest.mark.parametrize("failure", ["", "refresh", "send"])
+def test_gmail_recipient(monkeypatch, site, failure):
+    import base64
+    from email import policy
+    from email.parser import BytesParser
+
+    for name in mail.GMAIL_KEYS:
+        monkeypatch.setenv(name, "dummy")
+    monkeypatch.setenv("GMAIL_SENDER", "sender@example.org")
+    monkeypatch.setenv("PUBLIC_SITE_URL", site)
+    assert client.get("/api/v2/sharing").json()["email_available"]
+    row = client.post("/api/v2/reports", json=payload).json()
+    messages = []
+
+    def post(url, **kw):
+        if url == "https://oauth2.googleapis.com/token":
+            assert kw["data"]["refresh_token"] == "dummy"
+            return httpx.Response(
+                400 if failure == "refresh" else 200,
+                request=httpx.Request("POST", url),
+                json={"access_token": "access"},
+            )
+        assert url == "https://gmail.googleapis.com/gmail/v1/users/me/messages/send"
+        assert kw["headers"]["Authorization"] == "Bearer access"
+        raw = base64.urlsafe_b64decode(kw["json"]["raw"])
+        message = BytesParser(policy=policy.default).parsebytes(raw)
+        messages.append(message)
+        assert message["To"] == "reader@example.org"
+        assert message["From"].addresses[0].addr_spec == "sender@example.org"
+        for part in message.iter_parts():
+            body = part.get_content()
+            assert "Potential monthly savings" in body
+            for value in (
+                "deepseek/deepseek-flash",
+                "100,000",
+                "1,000",
+                "300",
+                "code generation",
+                "basic",
+                "90.6%",
+                "bill only",
+            ):
+                assert value in body
+            assert "localhost" not in body and row["token"] not in body
+            assert (f"/report/{row['id']}" in body) == bool(site)
+        return httpx.Response(403 if failure == "send" else 200, json={"id": "abc"})
+
+    monkeypatch.setattr(mail.httpx, "post", post)
+    contact = {"token": row["token"], "email": "reader@example.org"}
+    result = client.post(f"/api/v2/reports/{row['id']}/email", json=contact)
+    assert result.json()["email_status"] == ("failed" if failure else "accepted")
+    assert len(messages) == int(failure != "refresh")

@@ -55,7 +55,9 @@ export function Publish({
         }
       } else if (action === "compose") {
         window.location.href =
-          "mailto:?subject=TokenTrim%20cost%20report&body=" +
+          "mailto:" +
+          encodeURIComponent(String(form?.get("email") || "")) +
+          "?subject=TokenTrim%20cost%20report&body=" +
           encodeURIComponent("Open the cost report at " + report.url);
         tell("Finish sending in your email app or copy the link below.");
       } else if (form) {
@@ -145,14 +147,14 @@ export function Publish({
             }}
           >
             <label>
-              Email address
+              Recipient email address
               <input
                 autoFocus
                 required
                 type="email"
                 name="email"
                 autoComplete="email"
-                placeholder="you@company.com"
+                placeholder="recipient@example.com"
                 defaultValue={recipient}
                 readOnly={!!recipient}
                 maxLength={254}
@@ -194,26 +196,33 @@ export function Publish({
               </label>
             )}
             <p>
-              We’ll save your contact details and email a link to this report.
+              We’ll save your contact details and email the cost breakdown to
+              this address.
             </p>
             <button className="primary" disabled={busy}>
-              Send report
+              {busy ? "Sending…" : "Send report"}
             </button>
           </form>
         ) : (
-          <div className="mailform">
+          <form
+            className="mailform"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run("compose", new FormData(e.currentTarget));
+            }}
+          >
+            <label>
+              Recipient email address
+              <input required type="email" name="email" maxLength={254} />
+            </label>
             <p>
               Automatic email is off. You can send the link from your own mail
               app.
             </p>
-            <button
-              disabled={busy}
-              type="button"
-              onClick={() => run("compose")}
-            >
+            <button disabled={busy} type="submit">
               Open email app ↗
             </button>
-          </div>
+          </form>
         ))}
       <div role="status">{busy ? "Preparing your report…" : message}</div>
       {saved && (

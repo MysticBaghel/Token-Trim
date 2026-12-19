@@ -29,3 +29,11 @@
 **Customer outreach:** Received a response from one LinkedIn professional contacted during yesterday's outreach.
 **Stuck on:** Live email delivery verification, production deployment, and completing the remaining customer discovery interviews.
 **Tomorrow:** Deploy the application, configure production email delivery, run Lighthouse audits, verify end-to-end functionality, and follow up on customer outreach.
+
+## Day 5 — 2026-12-19
+**Hours worked:** 4 hours
+**Shipped today:** Integrated Gmail API using OAuth 2.0 for transactional email delivery, implemented dynamic recipient selection, redesigned email reports with model comparisons, workload breakdowns and savings estimates. Verified live email delivery and passed all 142 backend tests.
+**Learned:** OAuth 2.0 authentication, refresh token management, email deliverability challenges, and the importance of making reports actionable and informative.
+**Customer outreach:** Continued customer discovery efforts and prepared follow-ups for pending responses.
+**Stuck on:** Emails landing in spam, OAuth refresh token expiry, production deployment, and pending customer interviews.
+**Tomorrow:** Deploy the application on Render, configure production environment variables and PostgreSQL, verify public report links, improve email deliverability, run Lighthouse audits, and follow up with potential customers.

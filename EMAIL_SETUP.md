@@ -1,5 +1,13 @@
 # Report links and email
 
+## Gmail OAuth
+
+Keep the existing root .env. Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN and GMAIL_SENDER on the backend. Use the account that granted gmail.send access. A nonempty Gmail setting selects Gmail and requires all four fields. Leave all four empty to use Resend.
+
+Restart FastAPI after changes. Run `python -m scripts.check_email` from backend/ for an offline configuration check. Restart Next.js, calculate a report, choose Email report, enter a recipient and click Send report. Check the inbox. Acceptance means the provider accepted the message. A timeout can leave delivery uncertain, so check before retrying to avoid duplicates. If authorization expires, repeat OAuth consent and update the refresh token.
+
+Gmail sends the cost summary in plain text and HTML even without PUBLIC_SITE_URL. Set a reachable HTTPS frontend URL to include a link. Local links copied from the browser still require the local servers.
+
 ## Local development
 
 Copy the root .env.example to .env if you do not have one. Keep existing credentials in .env. Restart FastAPI after a change. The calculator, local links, report previews and PDF printing work without a mail account. Run both servers as described in README.md. Replace the sample inputs and press **Compare models**, then **Create & copy link**. The advanced page uses the same controls after calculation.
@@ -30,6 +38,6 @@ After restarting, check /api/v2/sharing for email_available. Create a test repor
 
 Only the report creator receives the separate private delivery token. The browser keeps it in memory. The public report ID alone cannot authorize automated delivery. A shared link exposes workload type, model, prices, request and token counts, quality setting and recommendation. The email address, optional organization, role, spend range and interest in alerts are saved separately. Alert interest does not schedule email. Define retention and deletion procedures before launch.
 
-Save and follow-up email requests each have independent limits of five per client IP per UTC hour and 500 globally per UTC day. Legacy combined save-and-send calls use the save budget. Configure trusted proxy forwarding. The API uses a stable per-report and recipient idempotency key to limit duplicate sends on retries. See [idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys) and [email API](https://resend.com/docs/api-reference/emails/send-email).
+Save and follow-up email requests each have independent limits of five per client IP per UTC hour and 500 globally per UTC day. Legacy combined save-and-send calls use the save budget. Configure trusted proxy forwarding. Resend uses a stable per-report and recipient idempotency key to limit duplicate sends on retries. See [idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys) and [email API](https://resend.com/docs/api-reference/emails/send-email).
 
 [Sample email](docs/email-preview.png) · [Email form](docs/email-form.png) · [Shared report](docs/report.png)

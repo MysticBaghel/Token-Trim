@@ -3,6 +3,10 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def local_store(monkeypatch, tmp_path):
+    from app.mail import GMAIL_KEYS
+
+    for name in GMAIL_KEYS:
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("RESEND_API_KEY", raising=False)
     monkeypatch.setenv("TOKEN_TRIM_DB", str(tmp_path / "test.sqlite3"))

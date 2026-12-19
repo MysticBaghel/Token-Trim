@@ -47,7 +47,7 @@ Deploy backend/ as a Python web service. Install requirements.txt and run `pytho
 
 Deploy frontend/ as Next.js using npm ci, npm run build and npm start or a managed Next host. Set NEXT_PUBLIC_API_URL to the HTTPS API origin before building. Set PUBLIC_SITE_URL on both services to the HTTPS frontend origin without a trailing slash. Set ALLOWED_ORIGINS on the backend to that same origin. NEXT_PUBLIC_BOOKING_URL optionally links to a real booking page. Without it the high-savings message remains informational.
 
-Export backend variables in the process environment. The root .env.example lists names only. GROQ_API_KEY enables intake. GROQ_MODEL defaults to openai/gpt-oss-120b and also accepts openai/gpt-oss-20b. RESEND_API_KEY and REPORT_FROM require a verified sender. Without mail configuration users still get a public URL. The alert checkbox collects interest only. LOGIC_ENGINE applies only to legacy v1 calculations. The site uses the task tiers in v2.
+Export backend variables in the process environment. The root .env.example lists names only. GROQ_API_KEY enables intake. GROQ_MODEL defaults to openai/gpt-oss-120b and also accepts openai/gpt-oss-20b. For Gmail OAuth see EMAIL_SETUP.md. The optional Resend provider requires a verified sender. Without mail configuration users still get a public URL. The alert checkbox collects interest only. LOGIC_ENGINE applies only to legacy v1 calculations. The site uses the task tiers in v2.
 
 Before public launch verify mail delivery, public previews, database persistence, the provider spending limit and mobile Lighthouse scores. Review stale prices and regenerate evidence. Do not publish real customer workloads without consent.
 
