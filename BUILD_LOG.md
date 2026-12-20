@@ -37,3 +37,11 @@
 **Customer outreach:** Continued customer discovery efforts and prepared follow-ups for pending responses.
 **Stuck on:** Emails landing in spam, OAuth refresh token expiry, production deployment, and pending customer interviews.
 **Tomorrow:** Deploy the application on Render, configure production environment variables and PostgreSQL, verify public report links, improve email deliverability, run Lighthouse audits, and follow up with potential customers.
+
+## Day 6 — 2026-12-20
+**Hours worked:** 3 hours  
+**Shipped today:** Rechecked all application functionalities, including cost calculations, model recommendations, AI-assisted workload extraction, report sharing and email delivery. Reviewed project documentation and consolidated customer discovery findings.  
+**Learned:** Users prioritise output quality, reliability and response latency alongside cost savings. Independent model evaluation and transparent recommendations are important for building user trust.  
+**Customer outreach:** Completed two additional customer discovery conversations with Preeti Shukla and Ankit Pal, bringing the total to three. Gathered insights into real-world AI usage, API cost management, model selection and adoption barriers.  
+**Stuck on:** Production deployment, email deliverability and final performance verification.  
+**Tomorrow:** Deploy the application on Render, configure production environment variables and PostgreSQL, verify end-to-end functionality in production, run Lighthouse audits, record the demo video and complete the final submission.
