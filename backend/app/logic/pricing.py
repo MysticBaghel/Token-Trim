@@ -61,11 +61,21 @@ def request_cost(rate, line: Line, cache: bool):
     return line.input_tokens * input_price + line.output_tokens * D(rate["output"])
 
 
-def cost(m, line: Line, cache: bool = False, batch: bool = False):
+def cost(m, line: Line, cache: bool = False, batch: bool = False, *, measured=False):
     """Monthly USD cost of the whole line on one model."""
     u = usage_for(m, line)
     line = tokens(m, line)
     rate = rates_for(m, line)
+    if measured and line.measured:
+        # Keep the per-request tier, but price the exact monthly volume.
+        observed = line.measured
+        line = line.model_copy(
+            update={
+                "monthly_requests": 1,
+                "input_tokens": observed.hits + observed.misses,
+                "output_tokens": observed.output,
+            }
+        )
     standard = request_cost(rate, line, cache)
     if m.get("peak"):
         peak_in, peak_out, peak_cache = m["peak"]

@@ -1,4 +1,4 @@
-import Tools from "../tools";
+import { redirect } from "next/navigation";
 export default function Page() {
-  return <Tools />;
+  redirect("/#multiple");
 }

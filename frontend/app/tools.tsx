@@ -672,7 +672,7 @@ export default function Tools({ index = false }: { index?: boolean }) {
             <section className="section" id="workload">
               <div className="section-head">
                 <div>
-                  <h2>Advanced calculator</h2>
+                  <h2>Multiple workloads</h2>
                 </div>
                 <p className="section-note">
                   Use average monthly traffic and tokens per request. AI intake
@@ -910,7 +910,7 @@ export default function Tools({ index = false }: { index?: boolean }) {
                         )}
                         <details className="advanced">
                           <summary>
-                            <span>Levers &amp; validation</span>
+                            <span>Caching, batching &amp; validation</span>
                           </summary>
                           <div className="advanced-body">
                             <UsageFields
@@ -1154,7 +1154,7 @@ export default function Tools({ index = false }: { index?: boolean }) {
                         busy || !valid || (drafts.length > 0 && !confirmed)
                       }
                     >
-                      {busy ? "Working…" : "Calculate the audit"}{" "}
+                      {busy ? "Working…" : "Calculate savings"}{" "}
                       <span aria-hidden="true">→</span>
                     </button>
                   </div>

@@ -28,7 +28,17 @@ class Usage(BaseModel):
     cache_storage_monthly: Decimal = Field(default=0, ge=0, le=10000000)
 
 
+class TokenTotals(BaseModel):
+    """Observed monthly totals, before rounding per-request averages."""
+
+    model_config = ConfigDict(extra="forbid")
+    hits: int = Field(ge=0, le=10**15, strict=True)
+    misses: int = Field(ge=0, le=10**15, strict=True)
+    output: int = Field(ge=0, le=10**15, strict=True)
+
+
 class Line(BaseModel):
+    measured: TokenTotals | None = None
     model_config = ConfigDict(extra="forbid")
 
     model_id: str

@@ -35,11 +35,23 @@ npm ci
 npm run dev
 ```
 
-Open [the calculator](http://localhost:3000). Replace the example bill and token counts, then choose **Compare models**. Select any alternative in the chart to see its price and potential savings. Copy model ID copies the full TokenTrim registry identifier including its provider prefix. For direct API calls check the provider's required identifier.
+Open [the calculator](http://localhost:3000). Enter your bill and token counts, then choose **Compare models**. Select any alternative in the chart to see its price and potential savings. Copy model ID copies the full TokenTrim registry identifier including its provider prefix. For direct API calls check the provider's required identifier.
 
-[Model rankings](http://localhost:3000/rankings) contains task filters and evidence. [Advanced](http://localhost:3000/advanced) handles multiple workloads, quality constraints, AI intake, caching, batching and shareable reports. [API docs](http://localhost:8000/docs) list the endpoints.
+[Model rankings](http://localhost:3000/rankings) contains task filters and evidence. [Multiple workloads & discounts](http://localhost:3000/#multiple) handles multiple workloads, quality constraints, AI intake, caching, batching and shareable reports. [API docs](http://localhost:8000/docs) list the endpoints.
 
-For optional Groq intake keep GROQ_API_KEY in the project root .env file. Leave .env.example blank for secrets. The API reads the root .env on startup. Restart it after key changes. Open Advanced and choose Describe it.
+For optional Groq intake keep GROQ_API_KEY in the project root .env file. Leave .env.example blank for secrets. The API reads the root .env on startup. Restart it after key changes. Choose **Describe usage**.
+
+## Import usage
+
+Choose **Import CSV / ZIP** on the calculator. Use one model for one month per import. The date range is not rescaled. Select the task and quality level, review the imported values and choose **Compare models**.
+
+- DeepSeek exports work as a ZIP containing amount and cost CSVs or as a standalone amount CSV with unit prices. Function calls are shown separately. Use model request counts for token averages.
+- For other providers use [the template](frontend/public/usage-template.csv). Each row contains period totals. Input includes cached tokens. Optional columns are model, cached_input_tokens and cost_usd. Missing cache data defaults to zero. Supply a model or a bill if absent.
+- The browser reads files locally with an 8 MB limit on both compressed and expanded data. It sends aggregate counts, model and calculator settings for pricing. Raw export rows and account identifiers are excluded. Fresh imports stay in memory. Editing counts or the cache percentage switches to manual averages.
+- Reported spend rounded to cents takes priority. Estimates use exact monthly totals, average request size for pricing tiers, peak rates where applicable and the same input reuse share on supported alternatives. Misses use published write rates where available. Actual cache performance, storage, tool fees and traffic by time may vary after migration.
+- Already optimised means at least one other eligible model was priced in the selected tier and none was cheaper to the cent. An empty eligible set gives a separate no-match result.
+
+Run `npm test` in frontend with Node 22.13+ and `python -m pytest -q` in backend. Tests use synthetic data.
 
 ## Deployment
 

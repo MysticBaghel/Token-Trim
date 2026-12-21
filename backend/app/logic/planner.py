@@ -31,6 +31,14 @@ def block(line: Line, row: dict) -> str | None:
     return technical_reason(model, line)
 
 
+def comparison_price(model, line):
+    standard = cost(model, line, measured=True)
+    if line.currently_cached and line.cache_hit_share and line.repeated_prefix_share:
+        cached = cost(model, line, cache=True, measured=True)
+        return cached, cached != standard
+    return standard, False
+
+
 def options(line: Line, baseline: D, advanced: bool):
     """Apply the requested floor, keeping the selected group first for the simple view."""
     rows = []
@@ -48,14 +56,18 @@ def options(line: Line, baseline: D, advanced: bool):
         plan = (
             min(scenarios_for([(model, D(1))], "replacement", line), key=rank) if advanced else None
         )
-        amount = (plan["cost"] if plan else cost(model, line)).quantize(CENT)
+        if plan:
+            amount, cached = plan["cost"], plan["cache"]
+        else:
+            amount, cached = comparison_price(model, line)
+        amount = amount.quantize(CENT)
         rows.append(
             dict(
                 **row,
                 monthly_cost=amount,
                 difference=baseline.quantize(CENT) - amount,
                 qualified=key in tested,
-                cache=bool(plan and plan["cache"]),
+                cache=cached,
                 batch=bool(plan and plan["batch"]),
                 plan=plan,
             )
@@ -69,6 +81,22 @@ def compare(line: Line) -> dict:
         raise ValueError("Enter positive traffic and at least one token per request.")
     if line.harness != "general" and line.task != "code generation":
         raise ValueError("Terminal harnesses require code generation.")
+    if line.measured:
+        usage = line.measured
+        requests = line.monthly_requests
+        inputs = usage.hits + usage.misses
+        if line.usage or line.reasoning_tokens:
+            raise ValueError("Use raw measured totals without additional token adjustments.")
+        for total, average in [(inputs, line.input_tokens), (usage.output, line.output_tokens)]:
+            if (2 * total + requests) // (2 * requests) != average:
+                raise ValueError("Imported token totals do not match the request averages.")
+        line = line.model_copy(
+            update={
+                "currently_cached": bool(usage.hits),
+                "repeated_prefix_share": D(1),
+                "cache_hit_share": D(usage.hits) / inputs if inputs else D(0),
+            }
+        )
     bill = line.monthly_spend
     listed = None
     if line.model_id:
@@ -79,7 +107,7 @@ def compare(line: Line) -> dict:
             raise ValueError(reason)
         if not fresh(current["verified_on"], 30) and bill is None:
             raise ValueError("Current price needs review. Enter your actual monthly bill.")
-        listed = cost(current, line).quantize(CENT)
+        listed = comparison_price(current, line)[0].quantize(CENT)
     if bill is None:
         bill = listed
     if bill is None:
@@ -94,6 +122,7 @@ def compare(line: Line) -> dict:
         baseline=bill,
         list_cost=listed,
         quality=tier,
+        status="savings_found" if cheaper else "already_optimised" if group else "no_match",
         shortlist=cheaper,
         alternatives=group,
         rejected_models=rejected,
@@ -222,8 +251,12 @@ def comparison_report(workload: Workload, selected: str) -> dict:
     message = (
         f"Test {selected} for {data['quality']} work. Check quality before switching."
         if choice
-        else "No lower bill in the selected tier."
+        else "Already optimised among the alternatives checked in this tier."
+        if data["status"] == "already_optimised"
+        else "No comparable models were available in this tier."
     )
+    if line.currently_cached or (line.measured and line.measured.hits):
+        message += " Estimates assume similar cache reuse where pricing is available."
     return dict(
         **totals,
         registry_version=REGISTRY["version"],

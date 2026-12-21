@@ -15,6 +15,7 @@ export const tasks = [
 type Overrides = Record<string, Record<string, number>>;
 type Line = Record<string, string | number | boolean | string[] | Overrides>;
 export type Model = {
+  api_id?: string;
   id: string;
   provider: string;
   source: string;

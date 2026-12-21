@@ -20,7 +20,6 @@ export default function Navigation() {
           {[
             ["/", "Calculator"],
             ["/rankings", "Model rankings"],
-            ["/advanced", "Advanced"],
           ].map(([url, l]) => (
             <Link
               key={url}
