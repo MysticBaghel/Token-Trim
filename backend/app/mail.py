@@ -75,8 +75,9 @@ def render(data: dict, link: str) -> dict:
     base = Decimal(str(data["baseline"]))
     saved = Decimal(str(data["monthly_savings"]))
     rate = f" ({saved / base:.1%})" if base else ""
+    label = {"reported": "Reported monthly bill", "estimated": "Estimated current cost"}
     totals = [
-        ("Current monthly cost", money(base)),
+        (label.get(data.get("baseline_source"), "Current monthly cost"), money(base)),
         ("Estimated monthly cost", money(data["optimized"])),
         ("Potential monthly savings", money(saved) + rate),
         ("Potential annual savings", money(data["annual_savings"])),

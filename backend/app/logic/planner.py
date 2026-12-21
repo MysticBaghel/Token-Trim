@@ -120,6 +120,7 @@ def compare(line: Line) -> dict:
     cheaper = [r for r in group if r["difference"] > 0]
     return dict(
         baseline=bill,
+        baseline_source="reported" if line.monthly_spend is not None else "estimated",
         list_cost=listed,
         quality=tier,
         status="savings_found" if cheaper else "already_optimised" if group else "no_match",

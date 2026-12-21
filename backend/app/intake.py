@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from app.registry.loader import MODELS, resolve
 from app.reports import reserve
 from app.schemas.workload import Line
+from app.usage_facts import enrich
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -137,7 +138,7 @@ async def intake(request: IntakeRequest, client_request: Request):
             choice = response.json()['choices'][0]
             if choice.get('finish_reason') == 'length':
                 raise ValueError('Truncated extraction')
-            return validate_draft(json.loads(choice['message']['content']))
+            return enrich(validate_draft(json.loads(choice['message']['content'])), request.text)
     except httpx.HTTPStatusError as exc:
         status = exc.response.status_code
         logger.warning('Groq intake HTTP status=%s', status)

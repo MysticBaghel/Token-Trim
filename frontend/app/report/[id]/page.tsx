@@ -49,7 +49,16 @@ export default async function Report(p: Props) {
         </div>
         {["baseline", "optimized"].map((k, i) => (
           <div className="receiptbar" key={k}>
-            <span>{i ? "Estimated" : "Current"} / month</span>
+            <span>
+              {i
+                ? "Projected"
+                : r.baseline_source === "reported"
+                  ? "Reported"
+                  : r.baseline_source === "estimated"
+                    ? "Estimated"
+                    : "Current"}{" "}
+              / month
+            </span>
             <i>
               <b
                 style={{

@@ -4,15 +4,7 @@ import type { Usage } from "./usage";
 import Tools from "./tools";
 import { Publish } from "./publish";
 import Link from "next/link";
-import {
-  tasks,
-  taskLabels,
-  Model,
-  Pick,
-  standardCost,
-  request,
-  money,
-} from "./core";
+import { tasks, taskLabels, Model, Pick, request, money } from "./core";
 
 const sample = {
   cachePercent: "",
@@ -175,16 +167,6 @@ export default function Calculator() {
     [example, demo] = useState(false);
   const panel = useRef<HTMLElement>(null),
     sequence = useRef(0);
-  const estimate = standardCost(
-    {
-      ...form,
-      peak_share: 1,
-      input_tokens: +form.input_tokens,
-      output_tokens: +form.output_tokens,
-      monthly_requests: +form.monthly_requests,
-    },
-    models.find((m) => m.id === form.model_id),
-  );
   function edit(k: keyof Form, v: string) {
     const keep =
       !!usage && ["quality", "task", "monthly_spend", "model_id"].includes(k);
@@ -212,6 +194,19 @@ export default function Calculator() {
       show(undefined);
       save({
         ...empty,
+        monthly_spend: String(x.monthly_spend ?? ""),
+        cachePercent:
+          x.cache_hit_share == null
+            ? ""
+            : String(
+                Number(
+                  (
+                    100 *
+                    x.cache_hit_share *
+                    (x.repeated_prefix_share ?? 1)
+                  ).toFixed(6),
+                ),
+              ),
         task:
           tasks.includes(x.task) && x.task !== "classification/extraction"
             ? x.task
@@ -235,7 +230,9 @@ export default function Calculator() {
       switchMode(0);
       notify(
         [
-          "Review the draft and fill any gaps. Enter your bill separately or select a model.",
+          x.monthly_spend != null
+            ? "Review the reported bill and usage before comparing."
+            : "No monthly USD bill detected. Enter one or use your model’s estimated cost.",
           ...(warnings ?? []),
         ].join(" "),
       );
@@ -332,6 +329,14 @@ export default function Calculator() {
     (Object.keys(form) as (keyof Form)[]).some(
       (k) => answer.form[k] !== form[k],
     );
+  const reported = answer?.form.monthly_spend !== "";
+  const baselineLabel = year
+    ? reported
+      ? "Annualised bill"
+      : "Est. annual cost"
+    : reported
+      ? "Reported bill"
+      : "Estimated cost";
   const top = answer?.rows[choice],
     usd = (n: number) => money(Number(n) * (year ? 12 : 1));
   function field(
@@ -352,8 +357,10 @@ export default function Calculator() {
             step={cash ? 0.01 : 1}
             required={!cash || !form.model_id}
             placeholder={
-              cash && !+form.cachePercent && estimate !== null
-                ? estimate.toFixed(2)
+              cash
+                ? form.model_id
+                  ? "Use model rates"
+                  : "Enter monthly bill"
                 : "0"
             }
             value={form[k]}
@@ -567,10 +574,11 @@ export default function Calculator() {
                 </span>
               </label>
               <div>
-                {field("monthly_spend", "Current monthly bill")}
+                {field("monthly_spend", "Actual monthly bill")}
                 {form.model_id && (
                   <p>
-                    Leave blank to estimate from model rates and cache usage.
+                    Your bill takes priority. Leave blank to estimate it from
+                    usage.
                   </p>
                 )}
               </div>
@@ -609,6 +617,22 @@ export default function Calculator() {
                 </div>
               )}
             </div>
+            {answer && !stale && !error && !busy && (
+              <p className="costBasis">
+                <strong>
+                  {example
+                    ? "Example bill"
+                    : reported
+                      ? "Reported monthly bill"
+                      : "Estimated monthly cost"}{" "}
+                  · {money(answer.bill)}
+                </strong>
+                {reported
+                  ? "Using the bill provided, including any discounts."
+                  : "Calculated from model rates and cache usage. Enter your bill to override this estimate."}
+                {year && " Annual figures assume 12 identical months."}
+              </p>
+            )}
             {usage && (
               <div className="breakdown">
                 <div className="between">
@@ -786,7 +810,8 @@ export default function Calculator() {
                   </p>
                   <div className="figures">
                     <div>
-                      Current bill<strong>{usd(answer.bill)}</strong>
+                      {baselineLabel}
+                      <strong>{usd(answer.bill)}</strong>
                     </div>
                     <div>
                       {year ? "Yearly" : "Monthly"} cost
@@ -814,7 +839,7 @@ export default function Calculator() {
                 <div className="bars">
                   <div className="barrow">
                     <span>
-                      {form.model_id ? name(form.model_id) : "Current bill"}
+                      {form.model_id ? name(form.model_id) : "Reported bill"}
                     </span>
                     <i>
                       <em />

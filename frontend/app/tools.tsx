@@ -348,7 +348,7 @@ export default function Tools({ index = false }: { index?: boolean }) {
               ].includes(k)
                 ? { validated_alternatives: [], validated_easy_models: [] }
                 : {}),
-              [k]: v,
+              [k]: k === "monthly_spend" && v === "" ? undefined : v,
             }
           : l,
       ),
@@ -864,6 +864,26 @@ export default function Tools({ index = false }: { index?: boolean }) {
                               ))}
                             </select>
                           </label>
+                          {l.monthly_spend != null && (
+                            <label className="field">
+                              Reported bill for model comparison (USD)
+                              <input
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value={String(l.monthly_spend)}
+                                onChange={(e) =>
+                                  update(
+                                    i,
+                                    "monthly_spend",
+                                    e.target.value === ""
+                                      ? ""
+                                      : Number(e.target.value),
+                                  )
+                                }
+                              />
+                            </label>
+                          )}
                           {numeric.slice(0, 3).map((k, j) => (
                             <label className="field" key={k}>
                               {labels[k]}
@@ -1177,7 +1197,11 @@ export default function Tools({ index = false }: { index?: boolean }) {
                   <div className="auditpicks" key={i}>
                     <h3>
                       {taskLabels[String(line.task)]} · {line.model_id} ·{" "}
-                      {money(Number(line.comparison_spend ?? line.baseline))}/mo
+                      {lines[i]?.monthly_spend != null
+                        ? "Reported bill"
+                        : "Estimated cost"}{" "}
+                      · {money(Number(line.comparison_spend ?? line.baseline))}
+                      /mo
                     </h3>
                     <p>{line.recommendation}</p>
                     <Picks rows={line.alternatives ?? []} />
@@ -1199,7 +1223,7 @@ export default function Tools({ index = false }: { index?: boolean }) {
                       <p>
                         {noEvidence
                           ? "No lower bill found. Review the evidence below."
-                          : `${result.savings_percentage}% lower run rate than today.`}
+                          : `${result.savings_percentage}% below the current list-rate estimate.`}
                       </p>
                       {!noEvidence && (
                         <div className="meter">
@@ -1212,7 +1236,7 @@ export default function Tools({ index = false }: { index?: boolean }) {
                       )}
                       <div className="savings-split">
                         <span>
-                          Current <b>{money(result.baseline)}</b>
+                          Estimated current cost <b>{money(result.baseline)}</b>
                         </span>
                         <span>
                           Optimized <b>{money(result.optimized)}</b>
@@ -1225,7 +1249,7 @@ export default function Tools({ index = false }: { index?: boolean }) {
                         <b>{money(result.monthly_savings)}</b>
                       </div>
                       <div className="panel stat">
-                        <span>Current / month</span>
+                        <span>Estimated current cost / month</span>
                         <b>{money(result.baseline)}</b>
                       </div>
                       <div className="panel stat">

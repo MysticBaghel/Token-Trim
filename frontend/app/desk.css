@@ -902,3 +902,18 @@ button.barrow[aria-pressed="true"] span::before {
     font-size: 13px;
   }
 }
+.costBasis {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--primary);
+  background: #f4f8f6;
+  color: #516863;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.costBasis strong {
+  display: block;
+  color: #103e33;
+  font-size: 14px;
+  margin-bottom: 3px;
+}

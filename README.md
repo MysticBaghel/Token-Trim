@@ -1,34 +1,73 @@
 # TokenTrim
 
-**Compare LLM API costs for the work you actually run.** Enter your usage or import a monthly export to see whether switching models could lower your bill at your chosen quality level.
+Compare LLM API costs for your workload. TokenTrim checks model eligibility, applies token and cache pricing, and estimates how much you could save each month and year.
 
-[Quick start](#quick-start) · [Import usage](#import-usage) · [How comparisons work](#how-comparisons-work) · [Developer guide](#developer-guide)
+[Open the calculator](https://tokentrim-web.onrender.com) · [Explore model rankings](https://tokentrim-web.onrender.com/rankings) · [API reference](https://tokentrim-api-4co0.onrender.com/docs) · [Run locally](#run-locally)
 
-## When does switching pay off?
+[![TokenTrim calculator showing manual workload entry and a monthly token summary](assets/screenshots/calculator.webp)](https://tokentrim-web.onrender.com)
 
-A coding assistant sends the same long instructions with every request. At standard rates, switching from DeepSeek Flash to Claude Haiku 5.5 looks like it would save **$20.07 a month**. With 99% of input tokens served from cache, keeping DeepSeek costs less.
+## Compare a workload
 
-| Monthly estimate | No cache hits | 99% cache hits |
-| --- | ---: | ---: |
-| DeepSeek Flash · current | $30.12 | **$1.01** |
-| Claude Haiku 5.5 | **$10.05** | $1.16 |
-| Gemini 3.1 Flash Lite | $25.15 | $25.15 |
-| Potential savings | **$20.07** | **$0.00** |
+1. **Enter usage.** Fill in the form, describe your workload in plain English, or import a monthly usage export.
+2. **Review the inputs.** Check the task, quality tier, request volume, input and output tokens, cached input percentage and monthly bill.
+3. **Compare models.** Select an alternative to see its projected cost, potential savings, pricing source and supporting evidence. Switch to yearly figures for a 12-month projection.
+
+For a quick walkthrough, choose **Load example**. For more than one workload, open [Multiple workloads & discounts](https://tokentrim-web.onrender.com/#multiple) to evaluate routing, caching and batch processing.
 
 <details>
-<summary>Reproduce this example</summary>
+<summary><strong>Describe usage in plain English</strong></summary>
 
-Use **Manual** with **Coding & debugging**, **Basic** quality and **DeepSeek Flash**. Enter 10,000 monthly requests, 10,000 input tokens and 10 output tokens per request. Leave the bill blank. Compare once with **Cached input** set to 0%, then again at 99%.
+Include monthly requests, average token counts, your monthly USD bill and any cached input. Select **Fill in the form** to review the extracted values.
 
-This synthetic example uses the repository’s [pricing snapshot](backend/app/registry/models.json) and peak rates where applicable. It assumes equivalent cache reuse on models with supported cache pricing. Provider rates and real cache performance can change the result.
+![Describe usage panel with an editable workload form](assets/screenshots/describe-usage.webp)
 
 </details>
 
-## Quick start
+<details>
+<summary><strong>Import a CSV or ZIP export</strong></summary>
 
-Requires **Python 3.12+** and **Node.js 22.13+** with npm. Manual comparisons, file imports and local reports work without API keys.
+Choose one month of usage for a single model. Review the token breakdown and select a task and quality level before comparing.
 
-**1. Start the API** in a terminal.
+![File picker for a provider export with a link to the CSV template](assets/screenshots/import-usage.webp)
+
+</details>
+
+<details>
+<summary><strong>Explore model rankings</strong></summary>
+
+Filter by task, provider or quality tier. Open a rate card to check prices or follow an evidence link to review a model’s placement.
+
+[![Model rankings with tier filters, evidence links and token prices](assets/screenshots/model-rankings.webp)](https://tokentrim-web.onrender.com/rankings)
+
+</details>
+
+## How to interpret the results
+
+**Reported bill** uses the monthly amount supplied in the form, description or import. It takes priority over published rates. **Estimated cost** appears when the bill is blank and TokenTrim can price the selected model. A reported zero is a valid bill.
+
+The calculator compares models in the selected task and quality tier. It checks pricing freshness, model context limits and output limits before calculating savings. Rankings use a versioned evidence snapshot. Test shortlisted models on representative prompts before migrating.
+
+- **Potential savings** means an eligible alternative costs less at the supplied volume.
+- **Already optimised** means at least one alternative qualified and none beat the baseline to the cent.
+- **No comparable models** means there was insufficient coverage to estimate savings.
+
+Projections assume the same token volume and comparable cache reuse where rates are available. Actual cache behaviour, time-of-day pricing, tool charges and contractual discounts can change the outcome. The multi-workload audit uses published rates for both sides and shows supplied bills separately for model comparisons.
+
+## Usage and privacy
+
+**Manual entry** works without provider credentials. **Describe usage** sends your description to Groq for extraction. State the monthly spend in USD and the percentage of input tokens served from cache. Review the draft before comparing. Leave out secrets and customer data.
+
+**File import** accepts a DeepSeek usage ZIP, an amount CSV with unit prices, or a [standard CSV](frontend/public/usage-template.csv). Use one model and one month per upload. Partial periods are treated as supplied. Input totals include cached tokens. Function calls are counted separately from model requests.
+
+Files are parsed in the browser, with an 8 MB limit on both uploaded and expanded data. The pricing API receives aggregate usage and calculator settings. Imported totals preserve full precision until you edit counts or cache usage.
+
+**Shared reports** are accessible to anyone with the link. The server recalculates the comparison before storing a summary. The hosted demo uses temporary SQLite storage, so links may expire after a restart or redeploy.
+
+## Run locally
+
+Requires Python 3.12+, Node.js 22.13+ and npm. Manual comparisons, imports and local report links work without API keys.
+
+### Start the API
 
 ```bash
 git clone https://github.com/MysticBaghel/Token-Trim.git
@@ -39,7 +78,9 @@ python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
 ```
 
-**2. Start the frontend** in a second terminal from the repository root.
+### Start the web app
+
+In a second terminal, from the repository root, run
 
 ```bash
 cd frontend
@@ -47,85 +88,44 @@ npm ci
 npm run dev
 ```
 
-**3. Open [TokenTrim](http://localhost:3000)** and select **Load example** for a sample comparison. To use your own data, choose an input method, review the task and quality level, then select **Compare models**.
+Open the [local calculator](http://localhost:3000) or inspect the [local API](http://localhost:8000/docs). The [health endpoint](http://localhost:8000/health) should return `{"status":"ok"}`.
 
-| Input method | What to provide |
-| --- | --- |
-| **Manual** | Monthly requests, average input and output tokens, cached input percentage, and a current model or bill |
-| **Describe usage** | A plain-language description that AI turns into editable fields. Requires a Groq API key. |
-| **Import CSV / ZIP** | A DeepSeek export or a file matching the [CSV template](frontend/public/usage-template.csv) |
+## Architecture
 
-Open [Model rankings](http://localhost:3000/rankings) to inspect prices and evidence by task. Use [Multiple workloads & discounts](http://localhost:3000/#multiple) to compare routing, caching and batching across workloads.
+The Next.js frontend handles form state, CSV and ZIP parsing, comparisons and report views. FastAPI validates inputs and calculates costs with decimal arithmetic. The pricing engine reads [model rates](backend/app/registry/models.json), [task tiers](backend/app/registry/tiers.json) and [benchmark evidence](backend/app/registry/benchmarks.json) from version-controlled files.
 
-## Import usage
-
-Choose **Import CSV / ZIP** and select a file for **one model and one month**. TokenTrim treats the entire period as a month, even if the export covers fewer days.
-
-- **DeepSeek** supports the original ZIP containing amount and cost CSVs, or the standalone amount CSV with unit prices. Function calls appear separately from model requests.
-- **Other providers** can use the [CSV template](frontend/public/usage-template.csv). Each row contains totals for its period. Include cached tokens in `input_tokens` and enter the cached portion in `cached_input_tokens`. Missing cache counts default to zero.
-
-The browser parses files locally. Both the uploaded file and its expanded contents must fit within 8 MB. Only aggregate usage, model and calculator settings go to the pricing API. Raw rows and account identifiers stay in the browser.
-
-Imported comparisons use exact token totals. The form shows rounded averages. Editing the request count, token averages or cache percentage switches the calculation to manual values.
-
-## How comparisons work
-
-1. **Set the baseline.** Your bill takes priority. If you leave it blank, TokenTrim estimates the current cost from model rates and cache usage.
-2. **Check eligibility.** The calculator compares other models in the selected task and quality tier. It checks pricing freshness, context length and output limits. Rankings include links to the underlying evidence.
-3. **Compare costs.** Estimates use the same token volume and assume similar cache reuse where supported. Standard rates apply without cache pricing. Actual cache hits, storage charges, tool fees and time-of-day pricing can change the bill.
-
-| Result | Meaning |
-| --- | --- |
-| **Potential savings** | At least one eligible model costs less. Select a model to compare monthly or yearly estimates. |
-| **Already optimised** | TokenTrim priced at least one alternative in the selected tier and none beat the baseline to the cent. |
-| **No comparable models** | No eligible alternative could be priced. Savings remain unknown. |
-
-Quality tiers are a starting point. Test shortlisted models on representative requests before switching. Share a report only when its workload summary and costs are safe to make public.
-
-## Developer guide
-
-[Architecture](ARCHITECTURE.md) · [API routes](backend/README.md) · [Interactive API docs](http://localhost:8000/docs) · [Quality tiers](MODEL_TIERS.md) · [Pricing sources](PRICING_SOURCES.md) · [Email setup](EMAIL_SETUP.md)
+The calculator uses `POST /api/v2/alternatives` for individual comparisons and `POST /api/v2/calculate` for multi-workload audits. Natural-language intake uses `POST /api/v1/intake`. Changing `LOGIC_ENGINE` affects legacy v1 calculations only.
 
 <details>
 <summary><strong>Configuration and deployment</strong></summary>
 
-For local backend configuration, use the repository root `.env` and refer to [.env.example](.env.example) for variable names. Restart the API after changes. Keep secrets out of Git and frontend variables.
+Use [.env.example](.env.example) as a reference for local configuration. Keep backend credentials in the repository root’s untracked `.env` or the hosting provider’s secret settings. Restart the API after changes.
 
-| Variable | Service | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Frontend | HTTPS API origin, set before building |
-| `PUBLIC_SITE_URL` | Both | HTTPS frontend origin without a trailing slash for public links |
-| `ALLOWED_ORIGINS` | Backend | Allowed frontend origins for browser requests |
-| `DATABASE_URL` | Backend | Shared PostgreSQL database for production. Local development defaults to SQLite. |
-| `GROQ_API_KEY`, `GROQ_MODEL` | Backend | Optional AI intake. Defaults to `openai/gpt-oss-120b` and supports `openai/gpt-oss-20b`. |
-| `NEXT_PUBLIC_BOOKING_URL` | Frontend | Optional booking link for high-savings reports |
+- Set `NEXT_PUBLIC_API_URL` to the API origin before building the frontend. Set `ALLOWED_ORIGINS` on the API to the frontend origin.
+- Set `PUBLIC_SITE_URL` on both services to the public frontend origin without a trailing slash.
+- Set `GROQ_API_KEY` on the API to enable text extraction. Follow the [email guide](EMAIL_SETUP.md) to configure report delivery.
+- Leave `DATABASE_URL` unset for local SQLite. Use a shared PostgreSQL database for durable reports and quotas across replicas.
 
-Run the API from `backend/` after installing dependencies.
+For a production build, run `npm ci --include=dev && npm run build` in `frontend/`, then start with `npm start -- --hostname 0.0.0.0 --port "$PORT"`. From `backend/`, install the Python requirements and run `python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT"`.
 
-```bash
-python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT"
-```
-
-Run the frontend from `frontend/` with `npm ci`, `npm run build` and `npm start`, or use a managed Next.js host.
-
-All API replicas need the same persistent database and permission to create tables on first use. Configure trusted proxy addresses so quotas use the correct client IP. Follow [email setup](EMAIL_SETUP.md) for Gmail OAuth or Resend. Report links work without email delivery.
-
-Before launch, verify persistence, public previews, email delivery, spending limits and mobile performance. Review prices and benchmark evidence.
+The hosted demo uses two directly configured Render web services. The optional [Render Blueprint](render.yaml) provisions a separate PostgreSQL database. Review its resource requirements before applying it.
 
 </details>
 
 <details>
 <summary><strong>Tests and maintenance</strong></summary>
 
-Run from the repository root with the backend virtual environment active and frontend dependencies installed.
+From the repository root with the Python virtual environment active and frontend dependencies installed, run
 
 ```bash
 (cd backend && python -m pytest -q && python -m ruff check .)
 (cd frontend && npm test && npm run typecheck && npm run build)
 ```
 
-Review [task tiers](backend/app/registry/tiers.json), [benchmarks](backend/app/registry/benchmarks.json) and [model rates](backend/app/registry/models.json) together. The calculator uses v2 task tiers. The `LOGIC_ENGINE` setting applies to legacy v1 calculations only. Rebuild those scores from `backend/` with `python -m scripts.build_quality`.
-
-[Evaluation instructions](backend/evaluations/README.md) · [Test guide](TESTS.md) · [Example request and response](example_request_response.json)
+Review rate and evidence dates together when updating the registry. Run the [evaluation suite](backend/evaluations/README.md) before changing model placements.
 
 </details>
+
+## Documentation
+
+[Architecture](ARCHITECTURE.md) · [Model selection](MODEL_TIERS.md) · [Pricing sources](PRICING_SOURCES.md) · [Backend](backend/README.md) · [Tests](TESTS.md)

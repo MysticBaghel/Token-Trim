@@ -135,6 +135,10 @@ def save(data: Save, request: Request):
         k: result[k]
         for k in ["baseline", "optimized", "monthly_savings", "annual_savings", "registry_version"]
     }
+    public["baseline_source"] = (
+        "reported" if data.selected is not None and data.workload.lines[0].monthly_spend is not None
+        else "estimated"
+    )
     public["created_at"] = datetime.now(timezone.utc).isoformat()
     public["lines"] = [
         dict(
