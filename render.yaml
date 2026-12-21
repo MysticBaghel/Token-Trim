@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Demo only. Free Render Postgres expires after 30 days.
+# Keep Groq and Gmail credentials in the API service dashboard.
+services:
+  - type: web
+    name: tokentrim-api
+    runtime: python
+    region: singapore
+    plan: free
+    branch: main
+    rootDir: backend
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tokentrim-db
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        fromService:
+          type: web
+          name: tokentrim-web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PUBLIC_SITE_URL
+        fromService:
+          type: web
+          name: tokentrim-web
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: tokentrim-web
+    runtime: node
+    region: singapore
+    plan: free
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22.x"
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: tokentrim-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PUBLIC_SITE_URL
+        fromService:
+          type: web
+          name: tokentrim-web
+          envVarKey: RENDER_EXTERNAL_URL
+
+databases:
+  - name: tokentrim-db
+    region: singapore
+    plan: free
+    ipAllowList: []
