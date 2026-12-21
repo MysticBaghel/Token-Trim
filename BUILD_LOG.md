@@ -45,3 +45,11 @@
 **Customer outreach:** Completed two additional customer discovery conversations with Preeti Shukla and Ankit Pal, bringing the total to three. Gathered insights into real-world AI usage, API cost management, model selection and adoption barriers.  
 **Stuck on:** Production deployment, email deliverability and final performance verification.  
 **Tomorrow:** Deploy the application on Render, configure production environment variables and PostgreSQL, verify end-to-end functionality in production, run Lighthouse audits, record the demo video and complete the final submission.
+
+## Day 7 — 2026-12-21
+**Hours worked:** 1 hour  
+**Shipped today:** Deployed the frontend and backend on Render, configured production environment variables, verified core functionality, recorded the product walkthrough and updated the README with the demo video link.  
+**Learned:** The importance of production environment configuration, handling free-tier hosting limitations and demonstrating product functionality through real-world examples.  
+**Customer outreach:** No additional outreach. Focused on deployment and final submission.  
+**Stuck on:** Occasional response delays due to Render's free-tier hosting and temporary report storage using SQLite.  
+**Tomorrow:** None. Project completed and submitted.
