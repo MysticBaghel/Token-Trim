@@ -1,10 +1,10 @@
 # TokenTrim
 
-Compare LLM API costs for your workload. TokenTrim checks model eligibility, applies token and cache pricing, and estimates how much you could save each month and year.
+TokenTrim helps developers and startup teams decide whether switching LLMs could lower their API bill. It compares the same workload across models that meet a chosen quality tier and estimates monthly and annual savings.
 
-[Open the calculator](https://tokentrim-web.onrender.com) · [Explore model rankings](https://tokentrim-web.onrender.com/rankings) · [API reference](https://tokentrim-api-4co0.onrender.com/docs) · [Run locally](#run-locally)
+[Open TokenTrim](https://tokentrim-web.onrender.com/) · [Watch the demo (8:27)](https://drive.google.com/file/d/1sTEFIDV__2zwKVNgGNd_2we_5MeYG0N7/view?usp=sharing) · [Run locally](#run-locally)
 
-[![TokenTrim calculator showing manual workload entry and a monthly token summary](assets/screenshots/calculator.webp)](https://tokentrim-web.onrender.com)
+![TokenTrim calculator showing manual workload entry and a monthly token summary](assets/screenshots/calculator.webp)
 
 ## Compare a workload
 
@@ -12,7 +12,7 @@ Compare LLM API costs for your workload. TokenTrim checks model eligibility, app
 2. **Review the inputs.** Check the task, quality tier, request volume, input and output tokens, cached input percentage and monthly bill.
 3. **Compare models.** Select an alternative to see its projected cost, potential savings, pricing source and supporting evidence. Switch to yearly figures for a 12-month projection.
 
-For a quick walkthrough, choose **Load example**. For more than one workload, open [Multiple workloads & discounts](https://tokentrim-web.onrender.com/#multiple) to evaluate routing, caching and batch processing.
+For a quick walkthrough, choose **Load example**. For more than one workload, open **Multiple workloads & discounts** to evaluate routing, caching and batch processing.
 
 <details>
 <summary><strong>Describe usage in plain English</strong></summary>
@@ -37,7 +37,7 @@ Choose one month of usage for a single model. Review the token breakdown and sel
 
 Filter by task, provider or quality tier. Open a rate card to check prices or follow an evidence link to review a model’s placement.
 
-[![Model rankings with tier filters, evidence links and token prices](assets/screenshots/model-rankings.webp)](https://tokentrim-web.onrender.com/rankings)
+![Model rankings with tier filters, evidence links and token prices](assets/screenshots/model-rankings.webp)
 
 </details>
 
@@ -62,6 +62,14 @@ Projections assume the same token volume and comparable cache reuse where rates 
 Files are parsed in the browser, with an 8 MB limit on both uploaded and expanded data. The pricing API receives aggregate usage and calculator settings. Imported totals preserve full precision until you edit counts or cache usage.
 
 **Shared reports** are accessible to anyone with the link. The server recalculates the comparison before storing a summary. The hosted demo uses temporary SQLite storage, so links may expire after a restart or redeploy.
+
+## Decisions
+
+1. **Filter by quality before comparing prices.** A cheap model can be a poor fit for a demanding task. Filtering first makes the shortlist more useful, but it can exclude promising models that lack evidence.
+2. **Use AI to draft inputs and code to calculate costs.** Users can describe their workload in plain English while the pricing engine keeps estimates reproducible. Reviewing the extracted fields adds a step and helps catch mistakes before they affect the estimate.
+3. **Parse usage files in the browser.** This keeps raw exports off the server. To bound memory use, the importer limits both uploaded and expanded files to 8 MB.
+4. **Keep a versioned pricing snapshot.** Reviewers can trace estimates to specific rates without waiting for provider APIs. The team must refresh rates and evidence as models change.
+5. **Use temporary SQLite storage for the demo.** This keeps the deployment small and avoids running a separate database. Shared links can expire after a restart, so a deployment that needs durable reports should use PostgreSQL.
 
 ## Run locally
 
@@ -96,8 +104,7 @@ The Next.js frontend handles form state, CSV and ZIP parsing, comparisons and re
 
 The calculator uses `POST /api/v2/alternatives` for individual comparisons and `POST /api/v2/calculate` for multi-workload audits. Natural-language intake uses `POST /api/v1/intake`. Changing `LOGIC_ENGINE` affects legacy v1 calculations only.
 
-<details>
-<summary><strong>Configuration and deployment</strong></summary>
+## Deploy on Render
 
 Use [.env.example](.env.example) as a reference for local configuration. Keep backend credentials in the repository root’s untracked `.env` or the hosting provider’s secret settings. Restart the API after changes.
 
@@ -106,11 +113,18 @@ Use [.env.example](.env.example) as a reference for local configuration. Keep ba
 - Set `GROQ_API_KEY` on the API to enable text extraction. Follow the [email guide](EMAIL_SETUP.md) to configure report delivery.
 - Leave `DATABASE_URL` unset for local SQLite. Use a shared PostgreSQL database for durable reports and quotas across replicas.
 
-For a production build, run `npm ci --include=dev && npm run build` in `frontend/`, then start with `npm start -- --hostname 0.0.0.0 --port "$PORT"`. From `backend/`, install the Python requirements and run `python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT"`.
+Create two web services from the same repository. Set the root directory of each service before entering its commands.
+
+| Service | Root | Build command | Start command |
+| --- | --- | --- | --- |
+| API | `backend` | `python -m pip install -r requirements.txt` | `python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT"` |
+| Web | `frontend` | `npm ci --include=dev && npm run build` | `npm start -- --hostname 0.0.0.0 --port "$PORT"` |
+
+Use the assigned HTTPS origins for the variables above. Redeploy after configuration changes, check the API health path `/health` and run **Load example** followed by **Compare models** on the frontend.
+
+For Gmail delivery, set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` and `GMAIL_SENDER` on the API only.
 
 The hosted demo uses two directly configured Render web services. The optional [Render Blueprint](render.yaml) provisions a separate PostgreSQL database. Review its resource requirements before applying it.
-
-</details>
 
 <details>
 <summary><strong>Tests and maintenance</strong></summary>
